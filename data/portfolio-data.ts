@@ -77,14 +77,14 @@ export const projects: Project[] = [
     category: "AI Agents",
     longDescription: "A large operations platform for labels, managers and artists, on web, desktop, iOS and Android. At its centre is a conversational assistant: it works out what the user wants, checks what they are allowed to do, plans the steps and hands the job to a specialist agent. Answers stream back as interactive cards, so people can review and approve work without leaving the chat. I work across the stack, from the native mobile app and web interface to the Python services behind the agents.",
     features: [
-      "Nine specialist AI agents coordinated through a LangGraph pipeline",
-      "Connectors for Gmail, Slack, Notion, Google Calendar, Drive and Sheets",
-      "Retrieval over company knowledge (RAG) with vector search",
-      "Agent results shown as interactive cards, with confirmation before sensitive steps",
-      "Role and organization level access control on everything the AI can read or do",
-      "Native iOS and Android app with real-time chat, voice notes and passkey sign-in",
-      "AI-assisted merchandise design, from chat prompt to print-ready product",
-      "End-to-end payload encryption shared by the Python services"
+      { icon: "bot", title: "Nine AI specialists", text: "One assistant hands each job to the right agent through a LangGraph pipeline." },
+      { icon: "plug", title: "Connected to daily tools", text: "Gmail, Slack, Notion, Google Calendar, Drive and Sheets." },
+      { icon: "search", title: "Answers from company knowledge", text: "Retrieval (RAG) with vector search finds the facts first." },
+      { icon: "check", title: "People stay in control", text: "Results arrive as interactive cards, and sensitive steps wait for a yes." },
+      { icon: "shield", title: "Access by role", text: "The AI can only read or change what each person is allowed to." },
+      { icon: "phone", title: "Native mobile app", text: "iOS and Android, with real-time chat, voice notes and passkey sign-in." },
+      { icon: "shirt", title: "Merchandise from a prompt", text: "From an idea in chat to a print-ready product." },
+      { icon: "lock", title: "Encrypted end to end", text: "Payload encryption shared by all the Python services." }
     ],
     numbers: [
       { value: "9", label: "specialist AI agents behind one assistant" },
@@ -100,13 +100,13 @@ export const projects: Project[] = [
     category: "AI and Agriculture",
     longDescription: "A field app for farmers with a basic phone and little time to read, built with a team at a company hackathon. They mark their land, choose a crop and get one clear job for today, with the reason behind it. Ask a question by voice and the answer is read aloud in English, Hindi or Gujarati. The key design decision is about trust: AI explains and understands, but every dose, limit and price comes from an approved rule with its source, never from the model.",
     features: [
-      "Voice questions with spoken answers in English, Hindi and Gujarati",
-      "Leaf photo checks where AI looks at every image twice",
-      "Season plans that adapt to rain, heat and wind forecasts",
-      "Field edges found with one tap, and the farm shown in 3D",
-      "Satellite greenness tracking for each plot",
-      "Live market prices with profit and loss estimates",
-      "Rules engine that keeps AI from inventing numbers"
+      { icon: "mic", title: "Ask by voice", text: "Farmers speak a question and hear the answer in English, Hindi or Gujarati." },
+      { icon: "leaf", title: "Leaf photo checks", text: "AI looks at every image twice." },
+      { icon: "cloud", title: "Plans that follow the weather", text: "The season adapts to rain, heat and wind forecasts." },
+      { icon: "map", title: "Fields in 3D", text: "One tap finds the field's edges, then the farm appears in 3D." },
+      { icon: "satellite", title: "Satellite tracking", text: "Shows how green each plot is over time." },
+      { icon: "chart", title: "Live market prices", text: "With profit and loss estimates." },
+      { icon: "shield", title: "No invented numbers", text: "A rules engine, not the AI, sets every dose and limit." }
     ],
     numbers: [
       { value: "3", label: "spoken languages: English, Hindi, Gujarati" },
@@ -122,13 +122,13 @@ export const projects: Project[] = [
     category: "AI and Resource Planning",
     longDescription: "An AI-driven platform that helps businesses decide how to staff their projects. It predicts future resource demand, suggests smart team assignments, and puts capacity, budgets and timelines in one place. The interface turns those predictions into something a manager can act on: interactive Gantt charts, live dashboards and clear workload views.",
     features: [
-      "Predictive forecasting of future resource demand",
-      "Smart team assignments that balance workload and capacity",
-      "Interactive Gantt charts with task dependencies",
-      "Real-time dashboards for utilization, budget and time",
-      "Templates and automation for repeatable workflows",
-      "Integrations with QuickBooks and Asana",
-      "End-to-end test coverage with Cypress"
+      { icon: "chart", title: "Sees demand coming", text: "Predictive forecasting shows which people and skills will be needed next." },
+      { icon: "users", title: "Smart team assignments", text: "Balances workload and capacity." },
+      { icon: "calendar", title: "Interactive Gantt charts", text: "With task dependencies." },
+      { icon: "gauge", title: "Real-time dashboards", text: "Utilization, budget and time in one place." },
+      { icon: "repeat", title: "Repeatable workflows", text: "Templates and automation do the routine work." },
+      { icon: "plug", title: "Works with other tools", text: "Integrates with QuickBooks and Asana." },
+      { icon: "check", title: "Tested end to end", text: "Key user journeys covered with Cypress." }
     ],
     numbers: [
       { value: "2", label: "business tools connected" },
@@ -143,13 +143,13 @@ export const projects: Project[] = [
     category: "AI and Careers",
     longDescription: "A full-stack product I built on my own for job seekers. Upload a PDF or Word resume and the AI returns a compatibility score with specific, prioritized improvements. From there, users edit in a resume builder, choose a template and export the result. It includes accounts, payments and mobile builds from the same codebase.",
     features: [
-      "AI scoring against applicant tracking system criteria",
-      "Specific suggestions instead of generic tips",
-      "Text extraction from PDF and Word files",
-      "Resume builder with templates and PDF export",
-      "Email and Google sign-in",
-      "Integrated online payments",
-      "iOS and Android builds through Capacitor"
+      { icon: "gauge", title: "Scores like hiring software", text: "AI rates a resume against applicant tracking system criteria." },
+      { icon: "sparkles", title: "Specific suggestions", text: "Exact improvements, not generic tips." },
+      { icon: "file", title: "Reads PDF and Word", text: "Pulls the text out automatically." },
+      { icon: "layout", title: "Resume builder", text: "Pick a template, edit and export to PDF." },
+      { icon: "user", title: "Easy sign-in", text: "With email or Google." },
+      { icon: "card", title: "Online payments", text: "Built into the product." },
+      { icon: "phone", title: "iOS and Android", text: "Mobile builds through Capacitor." }
     ],
     numbers: [
       { value: "8", label: "resume templates" },
@@ -165,12 +165,12 @@ export const projects: Project[] = [
     category: "SaaS Platform",
     longDescription: "A multi-location SaaS platform that replaces scattered tracking with one source of truth for operations teams. Managers assign work, follow team performance and control inventory for each location, while a detailed permission system makes sure every person sees only what their role allows.",
     features: [
-      "Role and permission based access across the whole interface",
-      "Real-time push notifications through Firebase",
-      "Performance and inventory analytics with ApexCharts",
-      "Localization with full right-to-left language support",
-      "Location-level tracking of assets, parts and people",
-      "Predictable shared state with the Context API"
+      { icon: "shield", title: "Everyone sees only their part", text: "Roles and permissions control access across the whole interface." },
+      { icon: "bell", title: "Real-time alerts", text: "Push notifications through Firebase." },
+      { icon: "map", title: "Tracked by location", text: "Assets, parts and people at every site." },
+      { icon: "chart", title: "Clear analytics", text: "Team performance and inventory charts, built with ApexCharts." },
+      { icon: "globe", title: "Ready for two directions", text: "Localization with full right-to-left language support." },
+      { icon: "layers", title: "One shared state", text: "Kept predictable with the Context API." }
     ],
     numbers: [
       { value: "15+", label: "modules, from work orders to inventory" },
@@ -186,11 +186,11 @@ export const projects: Project[] = [
     category: "E-commerce",
     longDescription: "A full-stack commerce platform that serves business and retail buyers from a single codebase. Prices change with the customer's role, stock and pricing stay in step with third-party systems through scheduled jobs, and regional customization and local payment gateways make checkout feel native to each market.",
     features: [
-      "Role-specific pricing for business and retail customers",
-      "Automated stock and price syncing with third-party APIs",
-      "Scheduled background jobs that keep data current",
-      "Multiple local payment gateway integrations",
-      "Custom Excel reports and order summaries"
+      { icon: "tag", title: "The right price for each buyer", text: "Trade and retail customers see their own pricing in the same store." },
+      { icon: "repeat", title: "Stock always in sync", text: "Stock and prices update from third-party APIs." },
+      { icon: "clock", title: "Runs on schedule", text: "Background jobs keep the data current." },
+      { icon: "card", title: "Local payments", text: "Several local gateways at checkout." },
+      { icon: "file", title: "Ready-made reports", text: "Custom Excel reports and order summaries." }
     ],
     numbers: [
       { value: "2", label: "customer types, trade and retail" },
@@ -205,11 +205,11 @@ export const projects: Project[] = [
     category: "Hospitality",
     longDescription: "A booking platform that brings four very different kinds of reservation into one simple flow. Guests check live availability on a calendar and pay securely online, while staff manage facilities, approvals and bookings from a dedicated admin panel.",
     features: [
-      "Calendar booking with real-time availability",
-      "Separate guest and admin panels",
-      "Secure online payments through PayFast",
-      "Role-based approval workflow for bookings",
-      "Live status updates for every facility"
+      { icon: "calendar", title: "Book from a live calendar", text: "Guests see real-time availability before they choose." },
+      { icon: "layout", title: "Two panels", text: "One for guests, one for staff." },
+      { icon: "card", title: "Secure payments", text: "Paid online through PayFast." },
+      { icon: "check", title: "Approval workflow", text: "The right role signs off each booking." },
+      { icon: "bell", title: "Live status", text: "Updates for every facility." }
     ],
     numbers: [
       { value: "4", label: "kinds of reservation: marinas, boats, rooms and events" },
@@ -226,12 +226,12 @@ export const projects: Project[] = [
     category: "E-commerce",
     longDescription: "A complete commerce product built end to end, from the database to the checkout button. Shoppers get a fast storefront with secure payments and order tracking. Merchants get an admin dashboard to run products, inventory and orders without touching code.",
     features: [
-      "Full-stack architecture with a dedicated admin panel",
-      "Secure payments with Stripe",
-      "Order tracking and history for customers",
-      "Product and inventory management for merchants",
-      "Optimized image delivery through Cloudinary",
-      "Global state management with Redux Toolkit"
+      { icon: "layout", title: "Store and admin panel", text: "A full-stack shop with a dedicated space for the people running it." },
+      { icon: "card", title: "Secure payments", text: "Handled by Stripe." },
+      { icon: "truck", title: "Order tracking", text: "With full history for customers." },
+      { icon: "box", title: "Products and inventory", text: "Merchants manage the catalog and stock in one place." },
+      { icon: "image", title: "Fast images", text: "Optimized and delivered through Cloudinary." },
+      { icon: "layers", title: "Global state", text: "Managed with Redux Toolkit." }
     ],
     isNDA: false
   },
@@ -242,12 +242,12 @@ export const projects: Project[] = [
     category: "Event Management",
     longDescription: "A full-stack event platform covering the whole journey, from publishing an event to selling the last ticket. Organizers create and manage events with a rich text editor, attendees find them through search and filters, and Stripe handles ticket payments.",
     features: [
-      "Secure user authentication",
-      "Event creation and editing with rich text",
-      "Ticket sales through Stripe",
-      "Advanced search and filtering",
-      "Personal dashboard for booked and organized events",
-      "Responsive layout for mobile and desktop"
+      { icon: "calendar", title: "Create an event", text: "Organizers write and edit event pages with rich text." },
+      { icon: "ticket", title: "Sell tickets", text: "Payments through Stripe." },
+      { icon: "search", title: "Find the right event", text: "Advanced search and filtering." },
+      { icon: "gauge", title: "Personal dashboard", text: "Every event you booked or organized, in one place." },
+      { icon: "lock", title: "Secure accounts", text: "User authentication built in." },
+      { icon: "phone", title: "Any screen", text: "Works on mobile and desktop." }
     ],
     isNDA: false
   }

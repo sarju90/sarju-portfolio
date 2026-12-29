@@ -14,7 +14,7 @@ export interface Project {
   githubUrl?: string;
   category: string;
   longDescription?: string;
-  features?: string[];
+  features: { icon: string; title: string; text: string }[];
   numbers?: { value: string; label: string }[];
   isNDA?: boolean;
 }

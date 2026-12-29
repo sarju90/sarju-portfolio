@@ -6,6 +6,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Lock, Plus, X } from "lucide-react";
 import { projects } from "@/data/portfolio-data";
 import type { Project } from "@/types";
+import Features from "./Features";
 import { ProjectScene } from "./scenes";
 
 const GROUNDS = [
@@ -67,12 +68,14 @@ function Details({ project, onClose }: { project: Project | null; onClose: () =>
               <X size={22} />
             </button>
           </div>
-          <div className="grid md:grid-cols-[1.1fr_1fr]">
-            <div className="p-6 pt-16 md:p-12">
+          <div className="grid gap-x-14 gap-y-8 p-6 pt-16 pb-10 md:grid-cols-[1.25fr_1fr] md:p-12 md:pt-14">
+            <div>
               <p className="font-semibold text-cobalt">{project.category}</p>
               <h3 id="project-title" className="display mt-3 text-[clamp(2rem,4.4vw,3.5rem)]">{project.title}</h3>
               <p className="mt-6 text-lg">{project.longDescription}</p>
-              <ul className="mt-6 flex flex-wrap gap-2">
+            </div>
+            <div className="md:pt-16">
+              <ul className="flex flex-wrap gap-2">
                 {project.techStack.map((t) => (
                   <li key={t} className="rounded-full border-2 border-bark px-3.5 py-1 text-[15px] font-medium">{t}</li>
                 ))}
@@ -82,7 +85,7 @@ function Details({ project, onClose }: { project: Project | null; onClose: () =>
                   {project.numbers.map((n) => (
                     <div key={n.label} className="flex flex-col-reverse justify-end gap-1.5">
                       <dt className="text-[15px] leading-snug">{n.label}</dt>
-                      <dd className="display text-[clamp(1.7rem,3vw,2.6rem)] text-cobalt">{n.value}</dd>
+                      <dd className="display text-[clamp(1.4rem,2.2vw,2rem)] text-cobalt">{n.value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -103,15 +106,8 @@ function Details({ project, onClose }: { project: Project | null; onClose: () =>
                 </p>
               )}
             </div>
-            <div className="bg-leaf p-6 pb-10 md:p-12 md:pt-20">
-              <h4 className="text-xl font-semibold">What it does</h4>
-              <ul className="mt-5 space-y-4">
-                {project.features?.map((f) => (
-                  <li key={f} className="border-t-2 border-bark pt-3">{f}</li>
-                ))}
-              </ul>
-            </div>
           </div>
+          <Features items={project.features} />
         </>
       )}
     </dialog>
