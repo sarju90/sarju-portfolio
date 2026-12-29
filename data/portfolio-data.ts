@@ -71,7 +71,7 @@ export const projects: Project[] = [
       "Retrieval over company knowledge (RAG) with vector search",
       "Agent results shown as interactive cards, with confirmation before sensitive steps",
       "Role and organization level access control on everything the AI can read or do",
-      "Fully native React Native app with real-time chat, voice notes and passkey sign-in",
+      "Native iOS and Android app where I am the top contributor, with real-time chat, voice notes and passkey sign-in",
       "AI-assisted merchandise design, from chat prompt to print-ready product",
       "End-to-end payload encryption shared by the Python services"
     ],
@@ -107,7 +107,7 @@ export const projects: Project[] = [
       "Real-time dashboards for utilization, budget and time",
       "Templates and automation for repeatable workflows",
       "Integrations with QuickBooks and Asana",
-      "End-to-end test coverage with Cypress"
+      "110 end-to-end test files I added to the Cypress suite"
     ],
     isNDA: true
   },
@@ -385,4 +385,14 @@ export const aiProcess = [
     title: "Verify everything",
     text: "I review the changes, run the tests and use the feature myself before it ships. If I can't explain a line, it doesn't go in.",
   },
+];
+
+// Counted from git history in December 2026: own commits only, merges excluded.
+export const results = [
+  { value: personalInfo.experience.replace(" years", ""), label: "years building software" },
+  { value: "1,900+", label: "commits to one AI platform in 2026, across 13 codebases" },
+  { value: "#1", label: "contributor by commits on its native iOS and Android app" },
+  { value: "110", label: "end-to-end test files added for an AI planning product" },
+  { value: "4", label: "platforms shipped to: web, desktop, iOS and Android" },
+  { value: education.academic[0].cgpi!, label: "CGPI out of 10, B.Tech in Information Technology" },
 ];

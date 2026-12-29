@@ -3,7 +3,7 @@
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { education, personalInfo } from "@/data/portfolio-data";
+import { personalInfo, results } from "@/data/portfolio-data";
 import { Glasses } from "./glasses";
 
 const [lead, ...rest] = personalInfo.bio.split("\n\n");
@@ -51,12 +51,6 @@ export default function About() {
   const panX = useTransform(pass, [0, 1], [-14, 14]);
   const [clock, period] = useRajkotTime();
   const words = lead.split(" ");
-
-  const facts = [
-    { value: personalInfo.experience.replace(" years", ""), label: "years building for the web" },
-    { value: education.academic[0].cgpi!, label: "CGPI, B.Tech in Information Technology" },
-    { value: "AI", label: "agents and LLM features, built into web, mobile and Python products" },
-  ];
 
   return (
     <section id="about" className="gutter bg-cobalt pt-24 pb-28 text-white md:pt-32 md:pb-40">
@@ -108,18 +102,18 @@ export default function About() {
           ))}
         </div>
 
-        <dl className="mt-16 grid gap-10 md:mt-24 md:grid-cols-3">
-          {facts.map((f, i) => (
+        <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-12 md:mt-24 md:gap-x-12 md:gap-y-16 lg:grid-cols-3">
+          {results.map((f, i) => (
             <motion.div
               key={f.label}
               initial={{ y: 60, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ type: "spring", stiffness: 120, damping: 16, delay: i * 0.08 }}
+              transition={{ type: "spring", stiffness: 120, damping: 16, delay: (i % 3) * 0.08 }}
               className="flex flex-col-reverse justify-end gap-3"
             >
               <dt className="max-w-[26ch]">{f.label}</dt>
-              <dd className="display text-[clamp(3.5rem,8vw,7rem)] text-leaf">{f.value}</dd>
+              <dd className="display text-[clamp(2.4rem,6.6vw,6.25rem)] text-leaf">{f.value}</dd>
             </motion.div>
           ))}
         </dl>
