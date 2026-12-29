@@ -1,129 +1,243 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
-:root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Every colour is sampled from the portrait: sunlit leaves, cobalt frames, the bark and red of the shirt. */
+@theme static {
+  --color-leaf: #d3e24b;
+  --color-cobalt: #2340ff;
+  --color-bark: #2a1610;
+  --color-ember: #ff5b3a;
+  --color-petal: #ffc4dc;
+  --color-sky: #a9d6ff;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-display: var(--font-anybody), "Arial Black", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 html {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
-  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
-  max-width: 100vw;
+  background: var(--color-leaf);
+  color: var(--color-bark);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
 }
 
-/* Global Custom Scrollbar (Purple) */
-::-webkit-scrollbar {
-  width: 4px;
+::selection {
+  background: var(--color-bark);
+  color: var(--color-leaf);
 }
 
-::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 10px;
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #7c3aed;
-  /* Purple-600 */
-  border-radius: 10px;
+@utility gutter {
+  padding-inline: max(5vw, 18px);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #6d28d9;
-  /* Purple-700 */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 850;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  font-stretch: 110%;
+  text-wrap: balance;
 }
 
-/* Compatibility/Legacy */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 4px;
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding-inline: 1.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 10px;
+/* ---------- Hero ---------- */
+.hero {
+  height: 240vh;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #7c3aed;
-  border-radius: 10px;
+.hero-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  padding: clamp(20px, 3vh, 34px) max(3vw, 18px) 112px;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #6d28d9;
+.hero-name {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5vh;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
 }
 
-.gradient-text {
-  background: linear-gradient(to right, #3b82f6, #8b5cf6, #ec4899);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.hero-line {
+  display: block;
+  width: max-content;
+  line-height: 0.74;
+  padding-top: 0.02em;
+  white-space: nowrap;
+  font-size: 15vw;
+  font-kerning: none;
 }
 
-.glass-effect {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+.hero-letter {
+  display: inline-block;
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i) * 35ms);
 }
 
-.animate-gradient-x {
-  background-size: 200% 200%;
-  animation: gradient-x 15s ease infinite;
-}
-
-@keyframes gradient-x {
-
-  0%,
-  100% {
-    background-position: 0% 50%;
+@keyframes rise {
+  from {
+    transform: translateY(60%) scaleY(0.2);
   }
-
-  50% {
-    background-position: 100% 50%;
-  }
 }
 
-/* Better scrollbar for code blocks */
-.scrollbar-thin::-webkit-scrollbar {
-  height: 6px;
+.hero-source .hero-letter {
+  color: var(--color-bark);
+  -webkit-text-stroke: 5px var(--color-leaf);
+  paint-order: stroke fill;
+  outline: 1px dashed rgb(255 196 220 / 0.6);
 }
 
-.scrollbar-thin::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 3px;
-}
-
-.scrollbar-thin::-webkit-scrollbar-thumb {
-  background: #7c3aed;
-  border-radius: 3px;
-}
-
-.scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background: #6d28d9;
-}
-
-pre {
+.hero-code {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font: 500 14px/1.75 var(--font-mono);
+  color: rgb(255 255 255 / 0.72);
   white-space: pre;
-  word-wrap: normal;
-  overflow-wrap: normal;
+  columns: 660px;
+  padding: 16px;
+}
+
+/* ---------- Mantra marquee ---------- */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: slide 60s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Skills ---------- */
+.pill {
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.pill:active {
+  cursor: grabbing;
+}
+
+.pill[data-settle] {
+  transition: transform 0.9s cubic-bezier(0.2, 1.2, 0.3, 1);
+}
+
+/* ---------- Projects ---------- */
+.reel-track {
+  display: grid;
+  gap: 24px;
+}
+
+.reel-card {
+  position: sticky;
+  top: 16px;
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .reel {
+    height: calc(100vh + var(--travel, 300vw));
+  }
+  .reel-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: clip;
+    display: flex;
+    align-items: center;
+  }
+  .reel-track {
+    display: flex;
+    width: max-content;
+    align-items: stretch;
+    height: min(74vh, 680px);
+    margin-bottom: 60px;
+  }
+  .reel-card {
+    position: relative;
+    top: 0;
+    width: min(76vw, 1080px);
+  }
+}
+
+/* Scenes: small looping illustrations for work that can't be shown. */
+.scene * {
+  transform-box: fill-box;
+}
+.bob { animation: bob 4s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.sway { animation: sway 3.2s ease-in-out infinite alternate; transform-origin: 50% 0; }
+.drift { animation: drift 7s linear infinite; }
+.grow { animation: grow 5s cubic-bezier(0.7, 0, 0.2, 1) infinite alternate; transform-origin: 0 50%; }
+.hop { animation: hop 6s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
+.blink { animation: blink 5s infinite; transform-origin: 50% 50%; }
+@keyframes bob { from { transform: translateY(5px) rotate(-3deg); } to { transform: translateY(-7px) rotate(3deg); } }
+@keyframes sway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes drift { to { transform: translateX(-120px); } }
+@keyframes grow { from { transform: scaleX(0.35); } }
+@keyframes hop { 0%, 18% { transform: none; } 40%, 58% { transform: translateX(150px); } 80%, 100% { transform: translateX(300px); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.05); } }
+
+dialog::backdrop {
+  background: rgb(42 22 16 / 0.7);
+}
+dialog[open] {
+  animation: sheet 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes sheet {
+  from { transform: translateY(100%); }
+}
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .plus {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero { height: 100vh; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .marquee { width: auto; flex-wrap: wrap; }
 }

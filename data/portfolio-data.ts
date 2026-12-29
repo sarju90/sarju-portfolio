@@ -10,7 +10,8 @@ export const personalInfo = {
   location: "Rajkot, Gujarat, India",
   github: "https://github.com/sarju90",
   linkedin: "https://linkedin.com/in/sarju-dharsandiya",
-  whatsapp: "https://wa.me/9016161800",
+  whatsapp: "https://wa.me/919016161800",
+  cv: "https://drive.google.com/file/d/1kIkyRKwbeghlwYsDnRX_1uLluBoLMOX_/view?usp=drive_link",
   experience: "3+ years",
   education: "B.Tech in Information & Technology",
   bio: `Hi! I'm Sarju Dharsandiya, a passionate and dedicated software development engineer with a deep love for creating scalable, innovative web solutions. Over the years, I've honed my skills in designing elegant front-end interfaces and building robust back-end systems.
@@ -117,6 +118,7 @@ export const projects: Project[] = [
     description: "A feature-rich e-commerce platform designed for performance and scalability.",
     techStack: ["React.js", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS"],
     liveUrl: "https://smarty-shop.vercel.app/",
+    image: "/work/smarty-shop.jpg",
     category: "E-commerce",
     longDescription: "Smarty Shop is a modern, high-performance e-commerce application built to deliver a seamless shopping experience. It features a responsive design that adapts perfectly to all devices, an intuitive product catalog with advanced filtering, and a robust cart management system. The platform focuses on speed, accessibility, and user engagement, making online shopping effortless and enjoyable.",
     features: [
@@ -133,7 +135,8 @@ export const projects: Project[] = [
     title: "EventHive",
     description: "A comprehensive event management solution for organizing and tracking events.",
     techStack: ["Next.js", "TypeScript", "MongoDB", "Stripe", "NextAuth"],
-    liveUrl: "https://sarju-eventhive.vercel.app/",
+    // Hidden while the deployment returns a 500. Restore once it is back up:
+    // liveUrl: "https://sarju-eventhive.vercel.app/",
     category: "Event Management",
     longDescription: "EventHive is an advanced event management platform that empowers users to create, discover, and manage events with ease. It integrates secure payment processing with Stripe, robust user authentication, and a dynamic database for real-time event tracking. Whether organizing a small meetup or a large conference, EventHive provides the tools needed for success.",
     features: [
@@ -151,6 +154,7 @@ export const projects: Project[] = [
     description: "A premium full-stack e-commerce solution with admin dashboard and secure payments.",
     techStack: ["Next.js", "TypeScript", "MongoDB", "Stripe", "Redux", "Cloudinary"],
     liveUrl: "https://shofy-frontend.vercel.app/",
+    image: "/work/shofy.jpg",
     category: "E-commerce",
     longDescription: "Shofy is a complete full-stack e-commerce ecosystem featuring a modern storefront and a powerful admin dashboard. It supports secure payment gateways, order tracking, and inventory management. Designed with a focus on UX/UI, Shofy ensures a premium shopping experience while providing merchants with the tools to manage their business efficiently.",
     features: [
@@ -168,13 +172,13 @@ export const projects: Project[] = [
     description: "A personal showcase of professional work, skills, and technical expertise.",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     category: "Portfolio",
-    longDescription: "This portfolio website is a personal brand showcase designed to highlight technical skills, professional experience, and creative projects. Built with modern web technologies, it features smooth page transitions, interactive elements, and a clean, dark-themed aesthetic that reflects a commitment to high-quality design and code.",
+    longDescription: "This portfolio website is a personal brand showcase designed to highlight technical skills, professional experience, and creative projects. Built with modern web technologies, it lets visitors look at the interface through a pair of glasses and see the code behind it, with physics-driven skills, scroll-led storytelling and type that stretches as you move.",
     features: [
-      "Modern & Clean Dark UI with aesthetic gradients",
-      "Smooth Page Transitions using Framer Motion",
+      "Interactive glasses that reveal the source layer",
+      "Scroll-driven motion using Framer Motion",
       "Fully Responsive Design for all screen sizes",
       "SEO Optimized content and metadata",
-      "Interactive Project Gallery with detailed modals",
+      "Horizontal project gallery with detailed modals",
       "Contact integration and social media links"
     ],
     isNDA: false
@@ -363,3 +367,19 @@ export const education = {
     }
   ]
 };
+
+export const mantras = [
+  "Building scalable solutions with clean architecture and pixel-perfect precision.",
+  "Simplicity is the soul of efficiency.",
+  "First, solve the problem. Then, write the code.",
+  "Clean code always looks like it was written by someone who cares.",
+];
+
+export const sections = [
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
+  { id: "education", label: "Education" },
+  { id: "contact", label: "Contact" },
+];

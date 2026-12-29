@@ -1,26 +1,28 @@
-import Navigation from "@/components/Navigation";
+import Motion from "@/components/Motion";
+import Dock from "@/components/Dock";
 import Hero from "@/components/Hero";
-import CodeMantra from "@/components/CodeMantra";
 import About from "@/components/About";
-import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
-import Education from "@/components/Education";
+import Mantras from "@/components/Mantras";
+import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
+import Education from "@/components/Education";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-black text-white">
-      <Navigation />
-      <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Education />
-      <Projects />
-      <Contact />
-      <Footer />
-    </div>
+    <Motion>
+      <Dock />
+      <main>
+        <Hero />
+        <About />
+        <Experience />
+        <Mantras />
+        <Skills />
+        <Projects />
+        <Education />
+        <Contact />
+      </main>
+    </Motion>
   );
 }

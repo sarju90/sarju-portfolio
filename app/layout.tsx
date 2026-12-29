@@ -1,17 +1,27 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Anybody, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { personalInfo } from "@/data/portfolio-data";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Anybody({
+  variable: "--font-anybody",
+  subsets: ["latin"],
+  axes: ["wdth"],
+});
+
+const body = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const mono = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
 });
+
+export const viewport: Viewport = {
+  themeColor: "#d3e24b",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sarju-portfolio.vercel.app"),
@@ -116,9 +126,9 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className="antialiased"
         suppressHydrationWarning
       >
         <script

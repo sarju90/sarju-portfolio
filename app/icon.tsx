@@ -1,45 +1,18 @@
 import { ImageResponse } from 'next/og'
 
-// Image metadata
-export const size = {
-    width: 32,
-    height: 32,
-}
+export const size = { width: 64, height: 64 }
 export const contentType = 'image/png'
 
-// Image generation
 export default function Icon() {
+    const lens = { width: 25, height: 21, border: '5px solid #2340ff', borderRadius: '6px 6px 12px 12px', background: '#fff' }
     return new ImageResponse(
         (
-            // ImageResponse JSX element
-            <div
-                style={{
-                    fontSize: 20,
-                    background: 'black',
-                    width: '100%',
-                    height: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: 'white',
-                    borderRadius: '5px',
-                    fontWeight: 700,
-                }}
-            >
-                <div style={{
-                    backgroundImage: 'linear-gradient(90deg, #3b82f6, #8b5cf6)',
-                    backgroundClip: 'text',
-                    color: 'transparent',
-                }}>
-                    SD
-                </div>
+            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#d3e24b', borderRadius: 14 }}>
+                <div style={lens} />
+                <div style={{ width: 5, height: 5, background: '#2340ff' }} />
+                <div style={lens} />
             </div>
         ),
-        // ImageResponse options
-        {
-            // For convenience, we can re-use the exported icons size metadata
-            // config to also set the ImageResponse's width and height.
-            ...size,
-        }
+        size
     )
 }

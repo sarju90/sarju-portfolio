@@ -1,262 +1,190 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { motion, useScroll, useSpring, useTransform, useVelocity } from "framer-motion";
+import Image from "next/image";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Lock, Plus, X } from "lucide-react";
 import { projects } from "@/data/portfolio-data";
-import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+import type { Project } from "@/types";
+import { ProjectScene } from "./scenes";
 
-export default function Projects() {
-  const categories = ["All Projects", ...Array.from(new Set(projects.map(p => p.category)))];
-  const [selectedCategory, setSelectedCategory] = useState("All Projects");
-  const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
+const GROUNDS = [
+  "bg-white text-bark",
+  "bg-cobalt text-white",
+  "bg-leaf text-bark",
+  "bg-petal text-bark",
+  "bg-sky text-bark",
+  "bg-ember text-bark",
+  "bg-white text-bark",
+  "bg-cobalt text-white",
+];
 
-  const filteredProjects = selectedCategory === "All Projects"
-    ? projects
-    : projects.filter(p => p.category === selectedCategory);
+function Picture({ project, sizes }: { project: Project; sizes: string }) {
+  if (!project.image) return <ProjectScene category={project.category} />;
+  return (
+    <Image
+      src={project.image}
+      alt={`Home page of ${project.title}`}
+      fill
+      sizes={sizes}
+      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+    />
+  );
+}
+
+function Details({ project, onClose }: { project: Project | null; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (!project) return;
+    const dialog = ref.current!;
+    dialog.showModal();
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      dialog.close();
+      document.documentElement.style.overflow = "";
+    };
+  }, [project]);
 
   return (
-    <section id="projects" className="py-20 px-6 md:px-4 relative overflow-hidden scroll-mt-20">
-      {/* Background */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
-
-      <div className="container mx-auto max-w-7xl relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="gradient-text">My Projects</span>
-          </h2>
-          <p className="text-gray-400 text-lg">
-            A showcase of impact-driven solutions, powered by clean code and purposeful design
-          </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-4"></div>
-        </motion.div>
-
-        {/* Category Filter */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="flex flex-wrap justify-center gap-4 mb-12"
-        >
-          {categories.map((category) => (
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+      aria-labelledby="project-title"
+      data-lenis-prevent
+      className="mx-auto mt-auto mb-0 max-h-[92dvh] w-full max-w-[1100px] overflow-y-auto overscroll-contain rounded-t-[2rem] bg-white text-bark"
+    >
+      {project && (
+        <>
+          <div className="sticky top-4 z-10 flex h-0 justify-end pr-4">
             <button
-              key={category}
-              onClick={() => setSelectedCategory(category)}
-              className={`px-6 py-3 rounded-full font-semibold cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg ${selectedCategory === category
-                ? "bg-gradient-to-r from-blue-500 to-purple-500 hover:shadow-purple-500/40"
-                : "glass-effect hover:bg-white/10 hover:shadow-blue-500/30"
-                }`}
+              type="button"
+              onClick={onClose}
+              aria-label="Close"
+              className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-bark text-white transition-transform hover:rotate-90"
             >
-              {category}
+              <X size={22} />
             </button>
-          ))}
-        </motion.div>
-
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              onClick={() => setSelectedProject(project)}
-              className="group relative flex flex-col h-full bg-[#0f1115] border border-white/5 rounded-2xl p-6 hover:border-purple-500/50 hover:scale-[1.02] hover:shadow-2xl hover:shadow-purple-500/20 transition-all duration-300 cursor-pointer overflow-hidden"
-            >
-              {/* Hover Gradient Background */}
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-
-              <div className="relative z-10 flex flex-col h-full">
-
-
-
-                <h3 className="text-xl font-bold mb-3 text-white group-hover:text-purple-400 transition-colors">
-                  {project.title}
-                </h3>
-
-                <p className="text-gray-300 mb-4 leading-relaxed">
-                  {project.description}
+          </div>
+          <div className="grid md:grid-cols-[1.1fr_1fr]">
+            <div className="p-6 pt-16 md:p-12">
+              <p className="font-semibold text-cobalt">{project.category}</p>
+              <h3 id="project-title" className="display mt-3 text-[clamp(2rem,4.4vw,3.5rem)]">{project.title}</h3>
+              <p className="mt-6 text-lg">{project.longDescription}</p>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {project.techStack.map((t) => (
+                  <li key={t} className="rounded-full border-2 border-bark px-3.5 py-1 text-[15px] font-medium">{t}</li>
+                ))}
+              </ul>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn mt-8 bg-cobalt text-white transition-colors hover:bg-bark"
+                >
+                  Visit live site <ArrowUpRight size={18} />
+                </a>
+              )}
+              {project.isNDA && (
+                <p className="mt-8 flex items-center gap-2 font-medium">
+                  <Lock size={17} /> Client work under NDA, so no link or screenshots.
                 </p>
+              )}
+            </div>
+            <div className="bg-leaf p-6 pb-10 md:p-12 md:pt-20">
+              <h4 className="text-xl font-semibold">What it does</h4>
+              <ul className="mt-5 space-y-4">
+                {project.features?.map((f) => (
+                  <li key={f} className="border-t-2 border-bark pt-3">{f}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </>
+      )}
+    </dialog>
+  );
+}
 
-                {/* Tech Stack */}
-                <div className="mt-auto">
-                  <div className="flex items-center gap-2 mb-3">
-                    <div className="w-1 h-3 bg-purple-500 rounded-full"></div>
-                    <span className="text-xs font-semibold text-gray-400 tracking-wider">TECH STACK</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex flex-wrap gap-2">
-                      {project.techStack.slice(0, 3).map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2.5 py-1 bg-[#1a1d24] border border-white/5 rounded-md text-xs text-gray-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.techStack.length > 3 && (
-                        <span className="px-2.5 py-1 bg-[#2a2438] border border-purple-500/30 rounded-md text-xs text-purple-300">
-                          +{project.techStack.length - 3}
-                        </span>
-                      )}
-                    </div>
+export default function Projects() {
+  const reel = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLUListElement>(null);
+  const [travel, setTravel] = useState(0);
+  const [open, setOpen] = useState<Project | null>(null);
 
-                    {/* Circular Arrow Button */}
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 flex items-center justify-center transform group-hover:scale-110 transition-transform shadow-lg shadow-purple-500/25">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-white"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-                    </div>
-                  </div>
-                </div>
+  const { scrollYProgress, scrollY } = useScroll({ target: reel, offset: ["start start", "end end"] });
+  const x = useTransform(scrollYProgress, (p) => -p * travel);
+  // Cards lean into the direction of travel.
+  const lean = useSpring(useTransform(useVelocity(scrollY), [-3000, 3000], [4, -4], { clamp: true }), {
+    stiffness: 200,
+    damping: 30,
+  });
+  const skewX = useTransform(lean, (v) => (travel ? v : 0));
 
+  useEffect(() => {
+    const wide = matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)");
+    const measure = () => setTravel(wide.matches ? Math.max(0, track.current!.scrollWidth - innerWidth) : 0);
+    const ro = new ResizeObserver(measure);
+    ro.observe(track.current!);
+    ro.observe(document.documentElement);
+    return () => ro.disconnect();
+  }, []);
 
-              </div>
-            </motion.div>
-          ))}
+  /** Keyboard users tab through the reel, so bring the focused card on screen. */
+  const reveal = (e: React.FocusEvent<HTMLLIElement>) => {
+    if (!travel || !e.target.matches(":focus-visible")) return;
+    const top = reel.current!.getBoundingClientRect().top + scrollY.get();
+    const left = Math.min(travel, Math.max(0, e.currentTarget.offsetLeft - innerWidth * 0.1));
+    window.scrollTo({ top: top + left });
+  };
+
+  return (
+    <section id="projects" className="bg-bark text-white">
+      <div ref={reel} className="reel" style={{ "--travel": `${travel}px` } as React.CSSProperties}>
+        <div className="reel-stage">
+          <motion.ul ref={track} style={{ x }} className="reel-track gutter py-24 min-[900px]:py-0">
+            <li className="flex flex-col justify-center min-[900px]:w-[min(52vw,720px)] min-[900px]:pr-16">
+              <h2 className="display text-[clamp(3rem,7.6vw,7.5rem)]">Things I&apos;ve shipped</h2>
+              <p className="mt-6 max-w-[42ch] text-lg md:text-xl">
+                Client platforms I can only draw for you, and side projects you can click around in.
+              </p>
+            </li>
+            {projects.map((p, i) => (
+              <motion.li key={p.title} style={{ skewX }} onFocus={reveal} className="reel-card">
+                <button
+                  type="button"
+                  onClick={() => setOpen(p)}
+                  className={`group grid h-full w-full cursor-pointer overflow-hidden rounded-[2rem] text-left min-[900px]:grid-cols-[1.25fr_1fr] ${GROUNDS[i % GROUNDS.length]}`}
+                >
+                  <span className="relative block min-h-[230px] overflow-hidden">
+                    <Picture project={p} sizes="(min-width: 900px) 45vw, 92vw" />
+                  </span>
+                  <span className="flex flex-col justify-between gap-6 p-6 lg:p-9">
+                    <span className="flex items-start justify-between gap-4">
+                      <span className="font-semibold">{p.category}</span>
+                      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-bark text-white transition-transform duration-500 group-hover:rotate-180">
+                        <Plus size={22} />
+                      </span>
+                    </span>
+                    <span>
+                      <span className="display block text-[clamp(1.6rem,2.7vw,2.7rem)] ">
+                        {/* Keep "E-commerce" from breaking at its hyphen */}
+                        {p.title.split(" ").map((w, n) => (
+                          <Fragment key={n}><span className="whitespace-nowrap">{w}</span> </Fragment>
+                        ))}
+                      </span>
+                      <span className="mt-4 block">{p.description}</span>
+                      <span className="mt-4 block font-semibold">{p.techStack.slice(0, 4).join(", ")}</span>
+                    </span>
+                  </span>
+                </button>
+              </motion.li>
+            ))}
+          </motion.ul>
         </div>
       </div>
-
-      {/* Project Modal */}
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#0f1115] border border-white/10 rounded-2xl relative shadow-2xl custom-scrollbar"
-            >
-              <button
-                onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors z-10 cursor-pointer"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
-              </button>
-
-              <div className="p-6 md:p-8 space-y-8">
-                <div>
-                  <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                    {selectedProject.title}
-                  </h2>
-
-                  {/* Visit Live Site Button - Below Title */}
-                  {selectedProject.liveUrl && (
-                    <a
-                      href={selectedProject.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg text-white font-semibold hover:from-purple-700 hover:to-blue-700 hover:shadow-xl hover:shadow-purple-500/30 hover:scale-105 transition-all duration-300 group mb-4"
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300"
-                      >
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                        <polyline points="15 3 21 3 21 9" />
-                        <line x1="10" y1="14" x2="21" y2="3" />
-                      </svg>
-                      Visit Live Site
-                    </a>
-                  )}
-
-                  <div className="h-1 w-20 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"></div>
-                </div>
-
-                {/* Project Overview */}
-                <div>
-                  <h3 className="text-xl font-semibold mb-3 flex items-center gap-2 text-purple-300">
-                    <span className="text-purple-500">&lt;/&gt;</span> Project Overview
-                  </h3>
-                  <p className="text-gray-300 leading-relaxed text-base font-light">
-                    {selectedProject.longDescription || selectedProject.description}
-                  </p>
-                </div>
-
-                {/* Tech Stack */}
-                <div>
-                  <h3 className="text-base font-semibold mb-3 flex items-center gap-2 text-purple-300">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" /></svg>
-                    Technologies Used
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedProject.techStack.map(tech => (
-                      <span key={tech} className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-gray-300 text-sm">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Key Features */}
-                {selectedProject.features && (
-                  <div>
-                    <h3 className="text-base font-semibold mb-3 flex items-center gap-2 text-purple-300">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>
-                      Key Features
-                    </h3>
-                    <ul className="space-y-2">
-                      {selectedProject.features.map((feature, i) => (
-                        <li key={i} className="flex items-start gap-3 text-gray-300">
-                          <span className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2 flex-shrink-0"></span>
-                          <span className="leading-relaxed">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {/* Confidentiality Notice or Links */}
-                {selectedProject.isNDA ? (
-                  <div className="p-4 rounded-xl bg-cyan-900/20 border border-cyan-500/30 text-cyan-200 text-sm flex gap-4 items-center">
-                    <div className="p-2 rounded-full bg-cyan-500/20">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-cyan-400 mb-1">Confidentiality Notice</h4>
-                      <p className="opacity-80">This project is subject to a Non-Disclosure Agreement (NDA) and is not available for public viewing or distribution.</p>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="pt-6 border-t border-white/10 mt-auto">
-                    {selectedProject.githubUrl && (
-                      <a
-                        href={selectedProject.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full py-3.5 bg-white/5 border border-white/10 rounded-xl font-semibold text-gray-300 flex items-center justify-center gap-2 hover:bg-white/10 hover:text-white transition-all duration-300"
-                      >
-                        <FaGithub size={18} /> View Source Code
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Details project={open} onClose={() => setOpen(null)} />
     </section>
   );
 }

@@ -1,0 +1,157 @@
+import type { ReactNode } from "react";
+import { Frame } from "./glasses";
+
+// Illustrations for client work under NDA: they show what the product does, never the product itself.
+const INK = "#2a1610";
+const LEAF = "#d3e24b";
+const BLUE = "#2340ff";
+const RED = "#ff5b3a";
+const PINK = "#ffc4dc";
+const SKY = "#a9d6ff";
+
+function Scene({ children }: { children: ReactNode }) {
+  return (
+    <svg viewBox="0 0 520 400" preserveAspectRatio="xMidYMid slice" className="scene h-full w-full" aria-hidden>
+      {children}
+    </svg>
+  );
+}
+
+/** Work orders moving across a board, from one location to the next. */
+function WorkOrders() {
+  return (
+    <Scene>
+      <rect width="520" height="400" fill={LEAF} />
+      {[40, 190, 340].map((x, i) => (
+        <g key={x}>
+          <rect x={x} y="60" width="140" height="400" rx="18" fill="#fff" />
+          <path d={`M${x + 22} 92h${60 + i * 12}`} stroke={INK} strokeWidth="10" strokeLinecap="round" />
+          <rect x={x + 14} y={i === 1 ? 210 : 260} width="112" height="60" rx="12" fill={[SKY, PINK, SKY][i]} />
+          <path d={`M${x + 30} ${i === 1 ? 240 : 290}h56`} stroke={INK} strokeWidth="6" strokeLinecap="round" />
+        </g>
+      ))}
+      <g className="hop">
+        <rect x="54" y="118" width="112" height="78" rx="12" fill={BLUE} />
+        <circle cx="80" cy="144" r="11" fill={LEAF} />
+        <path d="M100 144h46M72 174h70" stroke="#fff" strokeWidth="7" strokeLinecap="round" />
+      </g>
+    </Scene>
+  );
+}
+
+/** One shelf, two prices: trade and retail. */
+function Pricing() {
+  return (
+    <Scene>
+      <rect width="520" height="400" fill={PINK} />
+      <path d="M0 74h520" stroke={INK} strokeWidth="12" />
+      {[
+        { x: 160, fill: BLUE, text: "B2B", color: "#fff", delay: "0s" },
+        { x: 360, fill: RED, text: "B2C", color: INK, delay: "-1.6s" },
+      ].map((t) => (
+        <g key={t.text} className="sway" style={{ animationDelay: t.delay }}>
+          <path d={`M${t.x} 74v60`} stroke={INK} strokeWidth="5" />
+          <path d={`M${t.x} 122l72 54v132a14 14 0 0 1-14 14h-116a14 14 0 0 1-14-14V176z`} fill={t.fill} />
+          <circle cx={t.x} cy="160" r="11" fill={PINK} />
+          <text x={t.x} y="262" textAnchor="middle" fontSize="50" fontWeight="850" fill={t.color} style={{ fontFamily: "var(--font-display)" }}>
+            {t.text}
+          </text>
+        </g>
+      ))}
+    </Scene>
+  );
+}
+
+/** A boat waiting at the marina. */
+function Marina() {
+  const wave = "M-20 0q30-22 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0V260H-20z";
+  return (
+    <Scene>
+      <rect width="520" height="400" fill={SKY} />
+      <circle cx="392" cy="120" r="58" fill={RED} />
+      <g transform="translate(0 262)"><path className="drift" d={wave} fill="#5f86ff" /></g>
+      <g className="bob">
+        <path d="M250 82v190" stroke={INK} strokeWidth="8" />
+        <path d="M242 96v140H142z" fill="#fff" />
+        <path d="M260 116v120h72z" fill={LEAF} />
+        <path d="M130 262h250l-36 56H172z" fill={INK} />
+        <path d="M140 278h230" stroke="#fff" strokeWidth="6" />
+      </g>
+      <g transform="translate(0 312)"><path className="drift" style={{ animationDuration: "4.5s" }} d={wave} fill={BLUE} /></g>
+    </Scene>
+  );
+}
+
+/** A project plan rebalancing itself. */
+function Planning() {
+  const bars = [
+    [90, 210, BLUE], [170, 250, RED], [120, 160, SKY], [260, 200, PINK], [210, 130, LEAF],
+  ] as const;
+  return (
+    <Scene>
+      <rect width="520" height="400" fill="#fff" />
+      <path d="M150 0v400M250 0v400M350 0v400M450 0v400" stroke={INK} strokeOpacity=".15" strokeWidth="3" />
+      {bars.map(([x, w, fill], i) => (
+        <g key={i}>
+          <circle cx="44" cy={66 + i * 66} r="20" fill={fill} />
+          <circle cx="44" cy={60 + i * 66} r="7" fill={INK} />
+          <path d={`M32 ${78 + i * 66}a12 10 0 0 1 24 0z`} fill={INK} />
+          <rect className="grow" style={{ animationDelay: `${-i * 1.1}s` }} x={x} y={46 + i * 66} width={w} height="40" rx="20" fill={fill} />
+        </g>
+      ))}
+      <path d="M330 0v400" stroke={INK} strokeWidth="5" />
+      <circle cx="330" cy="14" r="12" fill={INK} />
+    </Scene>
+  );
+}
+
+/** Tickets for EventHive. */
+function Tickets() {
+  const ticket = "M0 0h270a0 0 0 0 1 0 0v44a22 22 0 0 0 0 44v44H0V88a22 22 0 0 0 0-44z";
+  return (
+    <Scene>
+      <rect width="520" height="400" fill={BLUE} />
+      {[
+        { t: "translate(150 70) rotate(9)", fill: PINK, d: "0s" },
+        { t: "translate(96 196) rotate(-8)", fill: LEAF, d: "-2s" },
+      ].map((k) => (
+        <g key={k.fill} transform={k.t}>
+          <g className="bob" style={{ animationDelay: k.d }}>
+            <path d={ticket} fill={k.fill} />
+            <path d="M196 12v108" stroke={INK} strokeWidth="4" strokeDasharray="8 8" />
+            <text x="26" y="66" fontSize="30" fontWeight="850" fill={INK} style={{ fontFamily: "var(--font-display)" }}>Admit</text>
+            <text x="26" y="98" fontSize="30" fontWeight="850" fill={INK} style={{ fontFamily: "var(--font-display)" }}>one</text>
+            <path d="M216 34v64M226 34v64M238 34v64M246 34v64" stroke={INK} strokeWidth="5" />
+          </g>
+        </g>
+      ))}
+    </Scene>
+  );
+}
+
+function Specs() {
+  return (
+    <Scene>
+      <rect width="520" height="400" fill={LEAF} />
+      <g transform="translate(26 114) scale(.78)">
+        <g className="bob">
+          <Frame />
+        </g>
+      </g>
+    </Scene>
+  );
+}
+
+const SCENES: Record<string, () => ReactNode> = {
+  "SaaS Platform": WorkOrders,
+  "E-commerce": Pricing,
+  Hospitality: Marina,
+  "Resource Management": Planning,
+  "Event Management": Tickets,
+  Portfolio: Specs,
+};
+
+export function ProjectScene({ category }: { category: string }) {
+  const Drawing = SCENES[category] ?? Specs;
+  return <Drawing />;
+}

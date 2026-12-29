@@ -1,120 +1,128 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { personalInfo } from "@/data/portfolio-data";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { getImageProps } from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { education, personalInfo } from "@/data/portfolio-data";
+import { Glasses } from "./glasses";
+
+const [lead, ...rest] = personalInfo.bio.split("\n\n");
+
+const { props: photo } = getImageProps({
+  src: "/profile.jpg",
+  alt: "",
+  width: 1358,
+  height: 902,
+  quality: 75,
+});
+
+/** One word that lights up as the paragraph scrolls past. */
+function Word({ text, progress, at }: { text: string; progress: MotionValue<number>; at: [number, number] }) {
+  const opacity = useTransform(progress, at, [0.35, 1]);
+  return <motion.span style={{ opacity }}>{text} </motion.span>;
+}
+
+function useRajkotTime() {
+  const [time, setTime] = useState<string[]>([]);
+  useEffect(() => {
+    const format = new Intl.DateTimeFormat("en-IN", {
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+      timeZone: "Asia/Kolkata",
+    });
+    const tick = () => setTime(format.format(new Date()).split(/\s/));
+    const first = setTimeout(tick);
+    const id = setInterval(tick, 10_000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(id);
+    };
+  }, []);
+  return time;
+}
 
 export default function About() {
-  const developerProfile = {
-    name: personalInfo.name,
-    role: personalInfo.title,
-    location: personalInfo.location,
-    experience: personalInfo.experience,
-    education: personalInfo.education,
-    skills: ['React.js', 'Next.js', 'TypeScript', 'Node.js', 'MongoDB'],
-    contact: personalInfo.email,
-    passion: 'Building exceptional web experiences'
-  };
+  const text = useRef<HTMLParagraphElement>(null);
+  const specs = useRef<HTMLDivElement>(null);
+  const read = useScroll({ target: text, offset: ["start 0.85", "end 0.5"] }).scrollYProgress;
+  const pass = useScroll({ target: specs, offset: ["start end", "end start"] }).scrollYProgress;
+  const rotate = useTransform(pass, [0, 0.45, 1], [-9, 0, 5]);
+  const panX = useTransform(pass, [0, 1], [-14, 14]);
+  const [clock, period] = useRajkotTime();
+  const words = lead.split(" ");
+
+  const facts = [
+    { value: personalInfo.experience.replace(" years", ""), label: "years building for the web" },
+    { value: education.academic[0].cgpi!, label: "CGPI, B.Tech in Information Technology" },
+    { value: "MERN", label: "full-stack, with React and Next.js up front" },
+  ];
 
   return (
-    <section id="about" className="py-20 px-6 md:px-4 relative overflow-hidden scroll-mt-20">
-      {/* Background effects */}  
-      <div className="absolute top-0 left-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+    <section id="about" className="gutter bg-cobalt pt-24 pb-28 text-white md:pt-32 md:pb-40">
+      <div className="mx-auto max-w-[1320px]">
+        <h2 className="sr-only">About me</h2>
+        <p ref={text} className="text-[clamp(1.75rem,4.3vw,4rem)] leading-[1.12] font-medium tracking-tight">
+          {words.map((w, i) => (
+            <Word key={i} text={w} progress={read} at={[i / words.length, (i + 4) / words.length]} />
+          ))}
+        </p>
 
-      <div className="container mx-auto max-w-7xl relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="gradient-text">About Me</span>
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto"></div>
+        <motion.div ref={specs} style={{ rotate }} className="my-16 md:my-24">
+          <Glasses
+            id="about"
+            color="#2a1610"
+            edge="#8c5a48"
+            className="w-full"
+            label={`Portrait of ${personalInfo.name} inside the left lens of a pair of glasses, and the current time in Rajkot inside the right`}
+            left={
+              <motion.image
+                href={photo.src}
+                x={-118}
+                y={-32}
+                width={440}
+                height={292}
+                preserveAspectRatio="xMidYMid slice"
+                style={{ x: panX }}
+              />
+            }
+            right={
+              <>
+                <rect x="320" y="20" width="250" height="180" fill="#d3e24b" />
+                <g fill="#2a1610" textAnchor="middle">
+                  <text x="443" y="122" fontSize="54" fontWeight="850" style={{ fontFamily: "var(--font-display)" }}>
+                    {clock ?? "IST"}
+                  </text>
+                  <text x="443" y="148" fontSize="14" fontWeight="600">
+                    {period ? `${period} for me in Rajkot` : "Rajkot, India"}
+                  </text>
+                </g>
+              </>
+            }
+          />
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
-          {/* Left: Text Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="min-w-0"
-          >
-            <div className="space-y-4 text-gray-300">
-              {personalInfo.bio.split('\n\n').map((paragraph, index) => (
-                <p key={index} className="leading-relaxed break-words">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-
-            {/* Education & Experience badges */}
-            <div className="mt-8 flex flex-col sm:flex-row gap-4">
-              <div className="glass-effect px-4 py-3 rounded-lg min-w-0 flex-1">
-                <p className="text-sm text-gray-400">Education</p>
-                <p className="font-semibold break-words">{personalInfo.education}</p>
-              </div>
-              <div className="glass-effect px-4 py-3 rounded-lg min-w-0 flex-1">
-                <p className="text-sm text-gray-400">Experience</p>
-                <p className="font-semibold break-words">{personalInfo.experience}</p>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right: Developer Profile Code Block */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            viewport={{ once: true }}
-            className="min-w-0 w-full"
-          >
-            <div className="glass-effect rounded-lg p-4 sm:p-6 font-mono text-xs sm:text-sm overflow-hidden min-w-0">
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-3 h-3 rounded-full bg-red-500 flex-shrink-0"></div>
-                <div className="w-3 h-3 rounded-full bg-yellow-500 flex-shrink-0"></div>
-                <div className="w-3 h-3 rounded-full bg-green-500 flex-shrink-0"></div>
-                <span className="ml-2 text-gray-400 text-xs sm:text-sm truncate min-w-0">developer.profile</span>
-              </div>
-              <div className="overflow-x-auto max-w-full scrollbar-thin">
-                <pre className="text-gray-300 min-w-0">
-                  {`const developer = {
-  name: '${developerProfile.name}',
-  role: '${developerProfile.role}',
-  location: '${developerProfile.location}',
-  experience: '${developerProfile.experience}',
-  education: '${developerProfile.education}',
-  skills: [
-    ${developerProfile.skills.map(s => `'${s}'`).join(',\n    ')}
-  ],
-  contact: '${developerProfile.contact}',
-  passion: '${developerProfile.passion}'
-};`}
-                </pre>
-              </div>
-            </div>
-
-            {/* Tech Icons */}
-            <div className="mt-8 flex justify-around items-center gap-2 flex-wrap">
-              {["React", "Next.js", "TypeScript"].map((tech) => (
-                <motion.div
-                  key={tech}
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                  className="glass-effect p-3 sm:p-4 rounded-lg text-center flex-shrink-0"
-                >
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-2 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg flex items-center justify-center text-lg sm:text-xl font-bold">
-                    {tech[0]}
-                  </div>
-                  <p className="text-xs break-words">{tech}</p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+        <div className="grid gap-x-16 gap-y-8 text-lg md:grid-cols-2 md:text-xl">
+          {rest.map((p) => (
+            <p key={p.slice(0, 20)} className="max-w-[60ch]">{p}</p>
+          ))}
         </div>
+
+        <dl className="mt-16 grid gap-10 md:mt-24 md:grid-cols-3">
+          {facts.map((f, i) => (
+            <motion.div
+              key={f.label}
+              initial={{ y: 60, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ type: "spring", stiffness: 120, damping: 16, delay: i * 0.08 }}
+              className="flex flex-col-reverse justify-end gap-3"
+            >
+              <dt className="max-w-[26ch]">{f.label}</dt>
+              <dd className="display text-[clamp(3.5rem,8vw,7rem)] text-leaf">{f.value}</dd>
+            </motion.div>
+          ))}
+        </dl>
       </div>
     </section>
   );

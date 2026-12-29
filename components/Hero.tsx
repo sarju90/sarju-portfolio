@@ -1,185 +1,219 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
-import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import { useAnimationFrame, useReducedMotion, useScroll } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { ArrowDown } from "lucide-react";
 import { personalInfo } from "@/data/portfolio-data";
+import { BOX, Frame, LENS_OFFSET, lensPath } from "./glasses";
 
-// Typing Animation Component
-function TypingAnimation() {
-  const phrases = [
-    { text: "Transforming ideas into seamless digital experiences.", gradient: "from-blue-400 via-purple-400 to-pink-400" },
-    { text: "Building scalable and innovative web solutions.", gradient: "from-green-400 via-cyan-400 to-blue-400" },
-    { text: "Crafting elegant code with modern technologies.", gradient: "from-orange-400 via-red-400 to-pink-400" },
-    { text: "Creating responsive and user-friendly interfaces.", gradient: "from-purple-400 via-pink-400 to-rose-400" }
-  ];
+const LINES = personalInfo.name.split(" ");
 
-  const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
-  const [currentText, setCurrentText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [typingSpeed, setTypingSpeed] = useState(100);
+const SOURCE = `export default function Sarju() {
+  const [idea, setIdea] = useState(null);
 
   useEffect(() => {
-    const currentPhrase = phrases[currentPhraseIndex].text;
+    const listen = subscribe(setIdea);
+    return () => listen.close();
+  }, []);
 
-    const handleTyping = () => {
-      if (!isDeleting) {
-        // Typing
-        if (currentText.length < currentPhrase.length) {
-          setCurrentText(currentPhrase.substring(0, currentText.length + 1));
-          setTypingSpeed(100);
-        } else {
-          // Pause before deleting
-          setTimeout(() => setIsDeleting(true), 2000);
-        }
-      } else {
-        // Deleting
-        if (currentText.length > 0) {
-          setCurrentText(currentPhrase.substring(0, currentText.length - 1));
-          setTypingSpeed(50);
-        } else {
-          // Move to next phrase
-          setIsDeleting(false);
-          setCurrentPhraseIndex((prev) => (prev + 1) % phrases.length);
-        }
-      }
-    };
-
-    const timer = setTimeout(handleTyping, typingSpeed);
-    return () => clearTimeout(timer);
-  }, [currentText, isDeleting, currentPhraseIndex, typingSpeed]);
+  if (!idea) return <Curious />;
 
   return (
-    <div className="mb-8">
-      
-      <p className="text-lg md:text-xl h-14 flex items-center justify-center">
-        <span className="inline-block">
-          <span className={`bg-gradient-to-r ${phrases[currentPhraseIndex].gradient} bg-clip-text text-transparent font-semibold`}>
-            {currentText}
-          </span>
-          <span className={`inline-block w-0.5 h-6 bg-gradient-to-b ${phrases[currentPhraseIndex].gradient} ml-1 animate-pulse`}></span>
-        </span>
-      </p>
-    </div>
+    <Interface
+      scalable
+      accessible
+      responsive
+      from={idea}
+      to="${personalInfo.tagline}"
+    />
   );
 }
 
+type Developer = {
+  role: "${personalInfo.title}";
+  location: "${personalInfo.location}";
+  experience: "${personalInfo.experience}";
+  stack: ["React.js", "Next.js",
+    "TypeScript", "Node.js", "MongoDB"];
+};
+
+`;
+
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
+
+/** Stretch each line of the name to the full width using the font's own width axis. */
+function fitName(root: HTMLElement) {
+  const lines = [...root.querySelectorAll<HTMLElement>(".hero-line")];
+  const box = lines[0].parentElement!;
+  const width = box.clientWidth;
+  const target = (box.clientHeight / LINES.length) * 1.18;
+
+  LINES.forEach((_, i) => {
+    const el = lines[i];
+    const measure = (stretch: number) => {
+      el.style.fontSize = "100px";
+      el.style.fontStretch = `${stretch}%`;
+      return el.offsetWidth / 100;
+    };
+    // Tallest size that still fits at the narrowest width, then widen to fill.
+    const size = Math.min(target, width / measure(50));
+    let lo = 50;
+    let hi = 150;
+    for (let n = 0; n < 9; n++) {
+      const mid = (lo + hi) / 2;
+      if (measure(mid) * size > width) hi = mid;
+      else lo = mid;
+    }
+    // On phones the line runs out of width first, so make up the height.
+    const tall = Math.min(1.7, Math.max(1, target / size));
+    // Both layers get identical values so they stay in register.
+    for (const layer of [el, lines[i + LINES.length]]) {
+      layer.style.fontSize = `${size}px`;
+      layer.style.fontStretch = `${lo}%`;
+      layer.style.transform = `scaleY(${tall})`;
+      layer.style.marginBlock = `${(0.74 * size * (tall - 1)) / 2}px`;
+    }
+  });
+}
+
+function Name({ as: Tag }: { as: "h1" | "div" }) {
+  return (
+    <Tag className="hero-name" aria-label={Tag === "h1" ? personalInfo.name : undefined}>
+      {LINES.map((line, l) => (
+        <span key={line} className="hero-line" aria-hidden>
+          {[...line].map((c, i) => (
+            <span key={i} className="hero-letter" style={{ "--i": i + l * 4 } as React.CSSProperties}>
+              {c}
+            </span>
+          ))}
+        </span>
+      ))}
+    </Tag>
+  );
+}
 
 export default function Hero() {
+  const root = useRef<HTMLElement>(null);
+  const source = useRef<HTMLDivElement>(null);
+  const flood = useRef<HTMLDivElement>(null);
+  const frame = useRef<SVGGElement>(null);
+  const pointer = useRef<{ x: number; y: number } | null>(null);
+  const pos = useRef({ x: NaN, y: -300, r: -0.5 });
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: root, offset: ["start start", "end end"] });
+
+  useEffect(() => {
+    const el = root.current!;
+    const fit = () => fitName(el);
+    const ro = new ResizeObserver(fit);
+    ro.observe(el.querySelector(".hero-name")!);
+    document.fonts.ready.then(fit);
+    return () => ro.disconnect();
+  }, []);
+
+  useAnimationFrame((time, delta) => {
+    if (!source.current || !frame.current || window.scrollY > window.innerHeight * 2.5) return;
+    const w = source.current.clientWidth;
+    const h = source.current.clientHeight;
+    const p = pos.current;
+    if (Number.isNaN(p.x)) p.x = w / 2;
+
+    // Rest across the name, drifting until a pointer takes over.
+    const t = reduced ? 0 : time / 1000;
+    const narrow = w < 700;
+    const rest = {
+      x: w * (0.5 + Math.sin(t * 0.55) * (narrow ? 0.12 : 0.05)),
+      y: h * (0.44 + Math.sin(t * 0.8) * (narrow ? 0.12 : 0.025)),
+    };
+    const goal = pointer.current ?? rest;
+    const ease = reduced ? 1 : 1 - Math.exp(-delta / 130);
+    const dx = goal.x - p.x;
+    p.x += dx * ease;
+    p.y += (goal.y - p.y) * ease;
+    p.r += (clamp((dx / w + 1) / 2) * 0.7 - 0.35 - p.r) * ease;
+
+    // Scrolling walks the visitor through the right-hand lens.
+    const z = reduced ? 0 : clamp(scrollYProgress.get() / 0.85);
+    const zoom = z * z * (3 - 2 * z);
+    const base = Math.min(w * (narrow ? 0.92 : 0.58), 940) / BOX.w;
+    const full = Math.hypot(w, h) / 2 / 58;
+    const scale = base * Math.pow(full / base, zoom);
+    const angle = p.r * (1 - zoom);
+    const near = clamp(zoom * 2.5);
+    const x = p.x * (1 - near) + (w / 2 - LENS_OFFSET * scale) * near;
+    const y = p.y * (1 - near) + (h / 2) * near;
+
+    const clip = `path("${lensPath(false, x, y, scale, angle)}${lensPath(true, x, y, scale, angle)}")`;
+    source.current.style.clipPath = clip;
+    frame.current.setAttribute(
+      "transform",
+      `translate(${x} ${y}) rotate(${(angle * 180) / Math.PI}) scale(${scale}) translate(${-BOX.cx} ${-BOX.cy})`,
+    );
+    flood.current!.style.opacity = String(clamp((zoom - 0.45) / 0.4));
+  });
+
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20 px-6 md:px-4">
-      {/* Background gradient effects */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-pink-500/10 animate-gradient-x"></div>
-
-      {/* Animated circles */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: "2s" }}></div>
-
-      <div className="container mx-auto max-w-7xl relative z-10">
-        <div className="flex flex-col items-center text-center">
-          {/* Profile Image */}
-          <motion.div
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            className="mb-8"
-          >
-            <div className="w-48 h-48 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 p-1 animate-float">
-              <img
-                src="/profile.jpg"
-                alt={personalInfo.name}
-                className="w-full h-full rounded-full object-cover"
-              />
-            </div>
-          </motion.div>
-
-          {/* Name and Title */}
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-          >
-            <h1 className="text-5xl md:text-7xl font-bold mb-4 gradient-text">
-              {personalInfo.name}
-            </h1>
-            <p className="text-2xl md:text-3xl text-gray-300 mb-2">
-              {personalInfo.title}
-            </p>
-            <TypingAnimation />
-          </motion.div>
-
-          {/* Core Skills */}
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.4, duration: 0.5 }}
-            className="flex flex-wrap justify-center gap-4 mb-8"
-          >
-            {["React.js", "Next.js", "TypeScript", "Node.js", "MongoDB"].map((skill, index) => (
-              <span
-                key={skill}
-                className="px-4 py-2 glass-effect rounded-full text-sm md:text-base"
-                style={{ animationDelay: `${index * 0.1}s` }}
+    <section ref={root} id="top" className="hero relative">
+      <div
+        className="sticky top-0 h-screen overflow-hidden bg-leaf"
+        onPointerMove={(e) => {
+          pointer.current = { x: e.clientX, y: e.clientY - e.currentTarget.getBoundingClientRect().top };
+        }}
+        onPointerLeave={() => {
+          pointer.current = null;
+        }}
+      >
+        {/* What visitors see */}
+        <div className="hero-layer">
+          <div className="flex justify-between gap-6 font-semibold">
+            <p>{personalInfo.title}</p>
+            <p className="text-right">{personalInfo.location}</p>
+          </div>
+          <Name as="h1" />
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <p className="max-w-[24ch] text-xl leading-snug font-medium md:text-2xl">{personalInfo.tagline}</p>
+            <div className="flex flex-wrap gap-3">
+              <a href="#projects" className="btn bg-bark text-leaf transition-colors hover:bg-cobalt hover:text-white">
+                See my work <ArrowDown size={18} />
+              </a>
+              <a
+                href="#contact"
+                className="btn border-2 border-bark transition-colors hover:bg-bark hover:text-leaf max-sm:hidden"
               >
-                {skill}
-              </span>
-            ))}
-          </motion.div>
-
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.6, duration: 0.5 }}
-            className="flex flex-wrap gap-4 justify-center mb-8"
-          >
-            <a
-              href="#projects"
-              className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full font-semibold hover:shadow-lg hover:shadow-purple-500/50 transition-all duration-300"
-            >
-              View My Work
-            </a>
-            <a
-              href="#contact"
-              className="px-8 py-3 glass-effect rounded-full font-semibold hover:bg-white/10 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/30 transition-all duration-300"
-            >
-              Get In Touch
-            </a>
-          </motion.div>
-
-          {/* Social Links */}
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.8, duration: 0.5 }}
-            className="flex gap-4 mb-8"
-          >
-            <a
-              href={personalInfo.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 glass-effect rounded-full hover:bg-white/10 hover:scale-110 hover:shadow-lg hover:shadow-gray-500/30 transition-all duration-300"
-            >
-              <FaGithub className="text-2xl" />
-            </a>
-            <a
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 glass-effect rounded-full hover:bg-white/10 hover:scale-110 hover:shadow-lg hover:shadow-blue-500/30 transition-all duration-300"
-            >
-              <FaLinkedin className="text-2xl" />
-            </a>
-            <a
-              href={personalInfo.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 glass-effect rounded-full hover:bg-white/10 hover:scale-110 hover:shadow-lg hover:shadow-green-500/30 transition-all duration-300"
-            >
-              <FaWhatsapp className="text-2xl" />
-            </a>
-          </motion.div>
+                Get in touch
+              </a>
+            </div>
+          </div>
         </div>
+
+        {/* What Sarju sees: only visible through the lenses */}
+        <div
+          ref={source}
+          aria-hidden
+          className="hero-source pointer-events-none absolute inset-0 bg-bark text-leaf"
+          style={{ clipPath: "circle(0)" }}
+        >
+            <div className="hero-layer font-mono">
+              <div className="flex justify-between gap-6 text-sm">
+                <p>{"<p>{role}</p>"}</p>
+                <p className="text-right">{"<p>{location}</p>"}</p>
+              </div>
+              <Name as="div" />
+              <div className="flex flex-wrap items-end justify-between gap-5 text-sm">
+                <p className="max-w-[24ch] text-xl md:text-2xl">{"<p>{tagline}</p>"}</p>
+                <p className="flex h-[52px] items-center">{'<a href="#projects">'}</p>
+              </div>
+            </div>
+            <div className="hero-code">{SOURCE.repeat(4)}</div>
+            {/* Fills with the next section's colour on the way through */}
+            <div ref={flood} className="absolute inset-0 bg-cobalt opacity-0" />
+        </div>
+
+        <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full">
+          <g ref={frame} transform="translate(-9999 0)">
+            <Frame />
+          </g>
+        </svg>
       </div>
     </section>
   );
