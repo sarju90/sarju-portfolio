@@ -206,22 +206,6 @@ export const projects: Project[] = [
       "Responsive layout for mobile and desktop"
     ],
     isNDA: false
-  },
-  {
-    title: "This Portfolio",
-    description: "An interactive site where a pair of glasses reveals the code behind the interface.",
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Matter.js"],
-    category: "Portfolio",
-    longDescription: "You are looking at it. Visitors view the interface through a pair of glasses and see the code layer underneath, throw skills around in a physics simulation, and scroll through type that stretches as they move. All of it works from the keyboard and calms down for people who prefer less motion.",
-    features: [
-      "Interactive glasses that reveal the source layer",
-      "Real-time physics for the skills section",
-      "Scroll-driven storytelling with Framer Motion",
-      "Variable type that responds to scroll and pointer",
-      "Reduced-motion and keyboard support",
-      "Search and social sharing metadata"
-    ],
-    isNDA: false
   }
 ];
 

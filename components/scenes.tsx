@@ -226,7 +226,6 @@ const SCENES: Record<string, () => ReactNode> = {
   Hospitality: Marina,
   "AI and Resource Planning": Planning,
   "Event Management": Tickets,
-  Portfolio: Specs,
 };
 
 export function ProjectScene({ category }: { category: string }) {

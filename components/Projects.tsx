@@ -18,8 +18,6 @@ const GROUNDS = [
   "bg-leaf text-bark",
   "bg-petal text-bark",
   "bg-ember text-bark",
-  "bg-sky text-bark",
-  "bg-cobalt text-white",
 ];
 
 function Picture({ project, sizes }: { project: Project; sizes: string }) {
