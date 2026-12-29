@@ -119,10 +119,9 @@ export const projects: Project[] = [
       "Real-time dashboards for utilization, budget and time",
       "Templates and automation for repeatable workflows",
       "Integrations with QuickBooks and Asana",
-      "110 end-to-end test files I added to the Cypress suite"
+      "End-to-end test coverage with Cypress"
     ],
     numbers: [
-      { value: "110", label: "end-to-end test files I added" },
       { value: "300+", label: "test files in the full suite" },
       { value: "335", label: "commits I made to its test suite" },
     ],
@@ -463,6 +462,6 @@ export const results = [
   { value: "4–5", label: "engineers on the team I lead" },
   { value: "1,900+", label: "commits to one AI platform in 2026, across 13 codebases" },
   { value: "180+", label: "screens in its native iOS and Android app" },
-  { value: "110", label: "end-to-end test files added for an AI planning product" },
+  { value: "300+", label: "pages in its web app" },
   { value: "4", label: "platforms shipped to: web, desktop, iOS and Android" },
 ];
