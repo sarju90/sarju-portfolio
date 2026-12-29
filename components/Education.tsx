@@ -18,47 +18,30 @@ const groups = [
 ];
 
 export default function Education() {
-  const [degree, school] = education.academic;
+  const [degree] = education.academic;
 
   return (
     <section id="education" className="gutter bg-petal py-24 md:py-36">
       <div className="mx-auto max-w-[1320px]">
         <h2 className="display text-[clamp(2.6rem,8vw,7.5rem)]">Where I learned it</h2>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-[1.7fr_1fr]">
-          <motion.article
-            initial={{ y: 80, rotate: -3 }}
-            whileInView={{ y: 0, rotate: 0 }}
-            viewport={{ once: true }}
-            transition={{ type: "spring", stiffness: 90, damping: 14 }}
-            className="rounded-[2rem] bg-cobalt p-7 text-white md:p-11"
-          >
-            <p className="display text-[clamp(5rem,15vw,13rem)] text-leaf" style={{ fontStretch: "130%" }}>{degree.cgpi}</p>
-            <p className="font-medium">CGPI out of 10, graduated with distinction</p>
-            <h3 className="mt-9 text-3xl leading-tight font-semibold">{degree.degree}</h3>
+        <motion.article
+          initial={{ y: 80, rotate: -2 }}
+          whileInView={{ y: 0, rotate: 0 }}
+          viewport={{ once: true }}
+          transition={{ type: "spring", stiffness: 90, damping: 14 }}
+          className="mt-14 grid items-center gap-x-14 gap-y-7 rounded-[2rem] bg-cobalt p-7 text-white md:grid-cols-[auto_1fr] md:p-11"
+        >
+          <div>
+            <p className="display text-[clamp(4.5rem,11vw,9.5rem)] text-leaf">{degree.cgpi}</p>
+            <p className="font-medium">CGPI out of 10</p>
+          </div>
+          <div>
+            <h3 className="text-3xl leading-tight font-semibold">{degree.degree}</h3>
             <p className="mt-1">{degree.institution}, {degree.location}. {degree.duration}</p>
-            <p className="mt-5 max-w-[62ch]">{degree.description}</p>
-            <p className="mt-5 max-w-[62ch]"><strong>Studied</strong> {degree.subjects.join(", ")}.</p>
-            <ul className="mt-5 max-w-[62ch] list-disc space-y-1 pl-5">
-              {degree.achievements.slice(1).map((a) => <li key={a}>{a}</li>)}
-            </ul>
-          </motion.article>
-          <motion.article
-            initial={{ y: 120, rotate: 5 }}
-            whileInView={{ y: 0, rotate: 0 }}
-            viewport={{ once: true }}
-            transition={{ type: "spring", stiffness: 90, damping: 14, delay: 0.08 }}
-            className="flex flex-col rounded-[2rem] bg-leaf p-7 md:p-9"
-          >
-            <h3 className="text-3xl leading-tight font-semibold">{school.degree}</h3>
-            <p className="mt-2">{school.institution}, {school.location}. {school.duration}</p>
-            <p className="mt-5">{school.description}</p>
-            <p className="mt-5"><strong>Studied</strong> {school.subjects.join(", ")}.</p>
-            <ul className="mt-auto list-disc space-y-1 pt-8 pl-5">
-              {school.achievements.map((a) => <li key={a}>{a}</li>)}
-            </ul>
-          </motion.article>
-        </div>
+            <p className="mt-4 max-w-[54ch] text-lg">{degree.description}</p>
+          </div>
+        </motion.article>
 
         {groups.map((g) => (
           <div key={g.title} className="mt-20 grid gap-x-12 gap-y-6 md:mt-28 lg:grid-cols-[1fr_2.4fr]">

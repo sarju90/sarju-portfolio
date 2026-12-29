@@ -5,7 +5,7 @@ export const personalInfo = {
   name: "Sarju Dharsandiya",
   title: "Senior AI-Powered Software Development Engineer",
   tagline: "I build AI products people can trust, from agent to interface.",
-  email: "dharsandiyasarju.it@gmail.com",
+  email: "sarju.dharsandiya13@gmail.com",
   phone: "+91 9016161800",
   location: "Rajkot, Gujarat, India",
   github: "https://github.com/sarju90",
@@ -64,6 +64,8 @@ export const skills: Skill[] = [
   { name: "Redis", category: "Data" },
   { name: "Cypress", category: "Quality and Delivery" },
   { name: "Jest", category: "Quality and Delivery" },
+  { name: "CI/CD", category: "Quality and Delivery" },
+  { name: "AI Monitoring", category: "Quality and Delivery" },
   { name: "Docker", category: "Quality and Delivery" },
   { name: "Git", category: "Quality and Delivery" },
 ];
@@ -273,7 +275,7 @@ export const experiences: Experience[] = [
     type: "work"
   },
   {
-    title: "Internship",
+    title: "Software Development Engineer Intern",
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "Jan 2023 – June 2023",
@@ -296,47 +298,12 @@ export const experiences: Experience[] = [
 export const education = {
   academic: [
     {
-      degree: "Bachelor of Technology (B.Tech)",
+      degree: "B.Tech in Information Technology",
       institution: "Charusat University",
       location: "Changa, Gujarat",
       duration: "2019 – 2023",
       cgpi: "8.99",
-      description: "Specialized in Information Technology with a focus on software development, data structures, and modern web technologies. Built a strong foundation in programming paradigms and software engineering principles.",
-      subjects: [
-        "Data Structures & Algorithms",
-        "Object-Oriented Programming",
-        "Database Management Systems",
-        "Computer Networks",
-        "Software Engineering",
-        "Web Development",
-        "Operating Systems",
-        "Computer Graphics"
-      ],
-      achievements: [
-        "Graduated with Distinction (CGPI 8.99/10)",
-        "Active member of coding club and tech societies",
-        "Participated in multiple hackathons and coding competitions",
-        "Led team projects and collaborative development initiatives"
-      ]
-    },
-    {
-      degree: "Higher Secondary Education",
-      institution: "Gujarat Secondary and Higher Secondary Education Board",
-      location: "Rajkot, Gujarat",
-      duration: "2017 – 2019",
-      description: "Completed higher secondary education with Science stream, focusing on Mathematics, Physics, and Computer Science. Developed strong analytical and problem-solving skills.",
-      subjects: [
-        "Mathematics",
-        "Physics",
-        "Chemistry",
-        "Computer Science",
-        "English"
-      ],
-      achievements: [
-        "Active participation in science exhibitions and competitions",
-        "School-level programming competition winner",
-        "Mathematics and Computer Science merit recognition"
-      ]
+      description: "Graduated with distinction, with a focus on software engineering, data structures and databases."
     }
   ],
   professional: [
@@ -426,10 +393,10 @@ export const education = {
 };
 
 export const mantras = [
-  "Building scalable solutions with clean architecture and pixel-perfect precision.",
-  "Simplicity is the soul of efficiency.",
-  "First, solve the problem. Then, write the code.",
-  "Clean code always looks like it was written by someone who cares.",
+  "AI explains. Rules decide.",
+  "Solve the problem behind the request.",
+  "If I can't explain a line, it doesn't ship.",
+  "Sometimes the best feature is the one we leave out.",
 ];
 
 export const sections = [
@@ -438,6 +405,7 @@ export const sections = [
   { id: "skills", label: "Skills" },
   { id: "process", label: "AI Process" },
   { id: "projects", label: "Projects" },
+  { id: "hire", label: "Hire Me" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ];
@@ -478,4 +446,31 @@ export const results = [
   { value: "9", label: "specialist AI agents on that platform" },
   { value: "2,000+", label: "actions those agents can take for users" },
   { value: "4", label: "platforms shipped to: web, desktop, iOS and Android" },
+];
+
+export const offers = [
+  {
+    who: "For clients",
+    title: "Bring me the idea",
+    text: "You have a product to build, or one that should do more with AI. You talk to me directly, from the first call to launch.",
+    points: [
+      "AI agents and assistants inside your product",
+      "Web, iOS and Android apps, from idea to release",
+      "Clear scope, plain-language updates and tested work",
+    ],
+    action: "Start a project",
+    subject: "A project for you",
+  },
+  {
+    who: "For companies",
+    title: "Add me to the team",
+    text: "You need a senior engineer who can own a product area, lead people and still write the code.",
+    points: [
+      "Senior AI and full-stack engineering roles",
+      "Experience leading a team of 4 to 5 engineers",
+      "Comfortable with clients, designers and product owners",
+    ],
+    action: "Talk about a role",
+    subject: "A role for you",
+  },
 ];

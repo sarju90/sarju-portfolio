@@ -129,8 +129,17 @@ export default function Hero() {
     };
     const ro = new ResizeObserver(fit);
     ro.observe(el.querySelector(".hero-name")!);
-    document.fonts.ready.then(fit);
-    return () => ro.disconnect();
+    const show = () => {
+      fit();
+      el.dataset.fitted = "";
+    };
+    document.fonts.ready.then(show);
+    // Never keep the name hidden for a slow font.
+    const late = setTimeout(show, 1500);
+    return () => {
+      ro.disconnect();
+      clearTimeout(late);
+    };
   }, []);
 
   useAnimationFrame((time, delta) => {

@@ -14,7 +14,7 @@ export default function Mantras() {
     </div>
   );
   return (
-    <section aria-label="Code mantras" className="overflow-hidden bg-leaf py-7">
+    <section aria-label="My principles" className="overflow-hidden bg-leaf py-7">
       <div className="marquee">
         {run(false)}
         <div className="motion-reduce:hidden">{run(true)}</div>

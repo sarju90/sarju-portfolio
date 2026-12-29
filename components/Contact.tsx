@@ -129,8 +129,8 @@ export default function Contact() {
       <div className="gutter mt-10 md:mt-14">
         <div className="mx-auto grid max-w-[1320px] gap-10 lg:grid-cols-[1fr_1.3fr]">
           <p className="max-w-[44ch] text-xl md:text-2xl">
-            Whether you have a project in mind, need expert advice, or want to collaborate on an exciting idea,
-            I&apos;m here to help.
+            Whether you want a product built or a senior engineer on your team, tell me what you need and
+            I&apos;ll tell you how I can help.
           </p>
           <div>
             <ul className="grid gap-4 sm:grid-cols-2">
