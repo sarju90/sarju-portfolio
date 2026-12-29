@@ -77,6 +77,16 @@ function Details({ project, onClose }: { project: Project | null; onClose: () =>
                   <li key={t} className="rounded-full border-2 border-bark px-3.5 py-1 text-[15px] font-medium">{t}</li>
                 ))}
               </ul>
+              {project.numbers && (
+                <dl className="mt-8 grid grid-cols-3 gap-4 border-t-2 border-bark pt-5">
+                  {project.numbers.map((n) => (
+                    <div key={n.label} className="flex flex-col-reverse justify-end gap-1.5">
+                      <dt className="text-[15px] leading-snug">{n.label}</dt>
+                      <dd className="display text-[clamp(1.7rem,3vw,2.6rem)] text-cobalt">{n.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
@@ -168,6 +178,16 @@ export default function Projects() {
                         <Plus size={22} />
                       </span>
                     </span>
+                    {p.numbers && (
+                      <span className="flex gap-5">
+                        {p.numbers.slice(0, 2).map((n) => (
+                          <span key={n.label} className="block flex-1">
+                            <span className="display block text-[clamp(1.7rem,2.6vw,2.6rem)]">{n.value}</span>
+                            <span className="mt-1 block text-[15px] leading-snug">{n.label}</span>
+                          </span>
+                        ))}
+                      </span>
+                    )}
                     <span>
                       <span className="display block text-[clamp(1.6rem,2.7vw,2.7rem)] ">
                         {/* Keep "E-commerce" from breaking at its hyphen */}

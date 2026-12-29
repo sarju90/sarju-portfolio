@@ -15,6 +15,7 @@ export interface Project {
   category: string;
   longDescription?: string;
   features?: string[];
+  numbers?: { value: string; label: string }[];
   isNDA?: boolean;
 }
 

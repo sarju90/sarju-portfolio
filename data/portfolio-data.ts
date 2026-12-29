@@ -71,9 +71,14 @@ export const projects: Project[] = [
       "Retrieval over company knowledge (RAG) with vector search",
       "Agent results shown as interactive cards, with confirmation before sensitive steps",
       "Role and organization level access control on everything the AI can read or do",
-      "Native iOS and Android app where I am the top contributor, with real-time chat, voice notes and passkey sign-in",
+      "Native iOS and Android app with real-time chat, voice notes and passkey sign-in",
       "AI-assisted merchandise design, from chat prompt to print-ready product",
       "End-to-end payload encryption shared by the Python services"
+    ],
+    numbers: [
+      { value: "880+", label: "actions its AI agents can call" },
+      { value: "300+", label: "web pages" },
+      { value: "180+", label: "native mobile screens" },
     ],
     isNDA: true
   },
@@ -109,6 +114,11 @@ export const projects: Project[] = [
       "Integrations with QuickBooks and Asana",
       "110 end-to-end test files I added to the Cypress suite"
     ],
+    numbers: [
+      { value: "110", label: "end-to-end test files I added" },
+      { value: "300+", label: "test files in the full suite" },
+      { value: "335", label: "commits I made to its test suite" },
+    ],
     isNDA: true
   },
   {
@@ -142,6 +152,11 @@ export const projects: Project[] = [
       "Location-level tracking of assets, parts and people",
       "Predictable shared state with the Context API"
     ],
+    numbers: [
+      { value: "15+", label: "modules, from work orders to inventory" },
+      { value: "2", label: "languages, English and Arabic" },
+      { value: "1", label: "system for every location" },
+    ],
     isNDA: true
   },
   {
@@ -157,6 +172,10 @@ export const projects: Project[] = [
       "Multiple local payment gateway integrations",
       "Custom Excel reports and order summaries"
     ],
+    numbers: [
+      { value: "2", label: "customer types, trade and retail" },
+      { value: "1", label: "codebase serving both" },
+    ],
     isNDA: true
   },
   {
@@ -171,6 +190,11 @@ export const projects: Project[] = [
       "Secure online payments through PayFast",
       "Role-based approval workflow for bookings",
       "Live status updates for every facility"
+    ],
+    numbers: [
+      { value: "4", label: "kinds of reservation: marinas, boats, rooms and events" },
+      { value: "2", label: "panels, for guests and staff" },
+      { value: "1", label: "booking flow for all of them" },
     ],
     isNDA: true
   },
@@ -421,7 +445,7 @@ export const aiProcess = [
 export const results = [
   { value: personalInfo.experience.replace(" years", ""), label: "years building software" },
   { value: "1,900+", label: "commits to one AI platform in 2026, across 13 codebases" },
-  { value: "#1", label: "contributor by commits on its native iOS and Android app" },
+  { value: "180+", label: "screens in its native iOS and Android app" },
   { value: "110", label: "end-to-end test files added for an AI planning product" },
   { value: "4", label: "platforms shipped to: web, desktop, iOS and Android" },
   { value: education.academic[0].cgpi!, label: "CGPI out of 10, B.Tech in Information Technology" },
