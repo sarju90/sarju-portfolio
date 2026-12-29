@@ -74,7 +74,8 @@ export const projects: Project[] = [
     category: "AI Agents",
     longDescription: "A large operations platform for labels, managers and artists, on web, desktop, iOS and Android. At its centre is a conversational assistant: it works out what the user wants, checks what they are allowed to do, plans the steps and hands the job to a specialist agent. Answers stream back as interactive cards, so people can review and approve work without leaving the chat. I work across the stack, from the native mobile app and web interface to the Python services behind the agents.",
     features: [
-      "Specialist AI agents coordinated through a LangGraph pipeline",
+      "Nine specialist AI agents coordinated through a LangGraph pipeline",
+      "Connectors for Gmail, Slack, Notion, Google Calendar, Drive and Sheets",
       "Retrieval over company knowledge (RAG) with vector search",
       "Agent results shown as interactive cards, with confirmation before sensitive steps",
       "Role and organization level access control on everything the AI can read or do",
@@ -83,9 +84,9 @@ export const projects: Project[] = [
       "End-to-end payload encryption shared by the Python services"
     ],
     numbers: [
-      { value: "880+", label: "actions its AI agents can call" },
-      { value: "300+", label: "web pages" },
-      { value: "180+", label: "native mobile screens" },
+      { value: "9", label: "specialist AI agents behind one assistant" },
+      { value: "2,000+", label: "actions the agents can take" },
+      { value: "6", label: "outside apps supported, including Gmail, Slack and Notion" },
     ],
     isNDA: true
   },
@@ -103,6 +104,11 @@ export const projects: Project[] = [
       "Satellite greenness tracking for each plot",
       "Live market prices with profit and loss estimates",
       "Rules engine that keeps AI from inventing numbers"
+    ],
+    numbers: [
+      { value: "3", label: "spoken languages: English, Hindi, Gujarati" },
+      { value: "3", label: "AI providers: Claude, OpenAI, Gemini" },
+      { value: "2", label: "AI checks on every leaf photo" },
     ],
     isNDA: false
   },
@@ -122,8 +128,8 @@ export const projects: Project[] = [
       "End-to-end test coverage with Cypress"
     ],
     numbers: [
-      { value: "300+", label: "test files in the full suite" },
-      { value: "335", label: "commits I made to its test suite" },
+      { value: "2", label: "business tools connected" },
+      { value: "1", label: "view of people, budget, time" },
     ],
     isNDA: true
   },
@@ -141,6 +147,11 @@ export const projects: Project[] = [
       "Email and Google sign-in",
       "Integrated online payments",
       "iOS and Android builds through Capacitor"
+    ],
+    numbers: [
+      { value: "8", label: "resume templates" },
+      { value: "3", label: "platforms: web, iOS, Android" },
+      { value: "1", label: "developer, from idea to payments" },
     ],
     isNDA: false
   },
@@ -461,7 +472,7 @@ export const results = [
   { value: personalInfo.experience.replace(" years", ""), label: "years building software" },
   { value: "4–5", label: "engineers on the team I lead" },
   { value: "1,900+", label: "commits to one AI platform in 2026, across 13 codebases" },
-  { value: "180+", label: "screens in its native iOS and Android app" },
-  { value: "300+", label: "pages in its web app" },
+  { value: "9", label: "specialist AI agents on that platform" },
+  { value: "2,000+", label: "actions those agents can take for users" },
   { value: "4", label: "platforms shipped to: web, desktop, iOS and Android" },
 ];
