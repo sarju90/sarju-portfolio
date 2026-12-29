@@ -16,9 +16,9 @@ export const personalInfo = {
   education: "B.Tech in Information & Technology",
   bio: `I'm Sarju, a senior full-stack engineer who builds AI products end to end: the agents, the services behind them, and the web and mobile apps people actually touch.
 
-I started as an intern in 2023 and grew into leading web and mobile development with React, Next.js and React Native, with Python and Node.js behind them. Today most of my work sits where AI meets real users, where an answer has to be useful, permitted and easy to check.
+I started as an intern in 2023 and now lead a team of 4 to 5 engineers across React, Next.js, React Native and Python. I work directly with clients: I listen for the problem behind the request, agree on what matters most, and turn it into a plan the team can ship.
 
-I care about the parts that make software dependable: clear interfaces, access control, tests and honest error states. Outside work I explore new tools and mentor developers who are just starting out.`
+I think about the product before the code: who it helps, what it changes for them, and what we can leave out. Then I care about the parts that make it dependable, from access control and tests to honest error states.`
 };
 
 export const skills: Skill[] = [
@@ -31,6 +31,13 @@ export const skills: Skill[] = [
   { name: "OpenAI API", category: "AI Engineering" },
   { name: "Gemini API", category: "AI Engineering" },
   { name: "Claude Code", category: "AI Engineering" },
+  { name: "Team Leadership", category: "Leadership and Product" },
+  { name: "Client Communication", category: "Leadership and Product" },
+  { name: "Product Thinking", category: "Leadership and Product" },
+  { name: "Requirements to Roadmap", category: "Leadership and Product" },
+  { name: "Technical Planning", category: "Leadership and Product" },
+  { name: "Code Review", category: "Leadership and Product" },
+  { name: "Mentoring", category: "Leadership and Product" },
   { name: "React.js", category: "Frontend" },
   { name: "Next.js", category: "Frontend" },
   { name: "TypeScript", category: "Frontend" },
@@ -239,8 +246,8 @@ export const experiences: Experience[] = [
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "Aug 2025 – Present",
-    description: "Leading development of AI-powered products across web and mobile. I build web applications with React.js and Next.js, a fully native React Native app for iOS and Android, and contribute to the Python services behind AI agents, including access control, encryption and API performance. I work closely with designers and backend teams from first idea to release.",
-    skills: ["React.js", "Next.js", "TypeScript", "React Native", "Python", "Django", "AI Agents", "LLM Integration"],
+    description: "I lead a team of 4 to 5 engineers building AI-powered products across web and mobile. I work directly with clients to understand the business need, shape the scope and explain trade-offs in plain language, then plan the work, review code and keep releases moving. I stay hands-on too, with React.js, Next.js, a native React Native app and the Python services behind AI agents.",
+    skills: ["Team Leadership", "Client Communication", "Product Thinking", "React.js", "Next.js", "TypeScript", "React Native", "Python", "AI Agents"],
     type: "work"
   },
   {
@@ -444,9 +451,9 @@ export const aiProcess = [
 // Counted from git history in December 2026: own commits only, merges excluded.
 export const results = [
   { value: personalInfo.experience.replace(" years", ""), label: "years building software" },
+  { value: "4–5", label: "engineers on the team I lead" },
   { value: "1,900+", label: "commits to one AI platform in 2026, across 13 codebases" },
   { value: "180+", label: "screens in its native iOS and Android app" },
   { value: "110", label: "end-to-end test files added for an AI planning product" },
   { value: "4", label: "platforms shipped to: web, desktop, iOS and Android" },
-  { value: education.academic[0].cgpi!, label: "CGPI out of 10, B.Tech in Information Technology" },
 ];

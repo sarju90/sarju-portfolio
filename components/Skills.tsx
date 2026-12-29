@@ -7,6 +7,7 @@ import { skills } from "@/data/portfolio-data";
 
 const LOOK: Record<string, string> = {
   "AI Engineering": "bg-cobalt text-white",
+  "Leadership and Product": "bg-[#14532d] text-white",
   Frontend: "bg-leaf text-bark",
   Mobile: "bg-petal text-bark",
   Backend: "bg-bark text-white",
@@ -180,7 +181,7 @@ export default function Skills() {
       <div className="gutter">
         <div className="mx-auto max-w-[1320px]">
           <div>
-            <h2 className="display text-[clamp(2.6rem,8vw,7.5rem)]">Pick up my tools</h2>
+            <h2 className="display text-[clamp(2.6rem,8vw,7.5rem)]">Pick up my skills</h2>
             <p className="mt-5 max-w-[48ch] text-lg font-medium md:text-xl">
               Everything here gets thrown around on real projects. Go on, throw it. Or toss one group at a time:
             </p>
