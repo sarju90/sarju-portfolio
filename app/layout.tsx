@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anybody, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { personalInfo } from "@/data/portfolio-data";
+import { personalInfo, skills } from "@/data/portfolio-data";
 
 const display = Anybody({
   variable: "--font-anybody",
@@ -23,6 +23,8 @@ export const viewport: Viewport = {
   themeColor: "#d3e24b",
 };
 
+const description = `${personalInfo.name} is a senior AI-powered software development engineer in India, building AI agents, web apps and React Native apps. ${personalInfo.experience} of experience.`;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://sarju-portfolio.vercel.app"),
   alternates: { canonical: "/" },
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     default: `${personalInfo.name} | ${personalInfo.title}`,
     template: `%s | ${personalInfo.name}`,
   },
-  description: `Senior AI-powered software development engineer in Rajkot, India, with ${personalInfo.experience} of experience building AI agents, web apps and React Native apps.`,
+  description,
   keywords: [
     "Sarju Dharsandiya",
     "Sarju",
@@ -69,8 +71,8 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://sarju-portfolio.vercel.app",
     title: `${personalInfo.name} | ${personalInfo.title}`,
-    description: `Senior AI-powered software development engineer in Rajkot, India, with ${personalInfo.experience} of experience building AI agents, web apps and React Native apps.`,
-    siteName: `${personalInfo.name} Portfolio`,
+    description,
+    siteName: personalInfo.name,
     images: [
       {
         url: "/opengraph-image",
@@ -83,7 +85,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${personalInfo.name} | ${personalInfo.title}`,
-    description: `Senior AI-powered software development engineer in Rajkot, India, with ${personalInfo.experience} of experience building AI agents, web apps and React Native apps.`,
+    description,
     images: ["/opengraph-image"],
   },
   robots: {
@@ -107,9 +109,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
+  const person = {
     "@type": "Person",
+    "@id": "https://sarju-portfolio.vercel.app/#person",
     "name": personalInfo.name,
     "url": "https://sarju-portfolio.vercel.app",
     "image": "https://sarju-portfolio.vercel.app/profile.jpg",
@@ -117,12 +119,13 @@ export default function RootLayout({
       personalInfo.github,
       personalInfo.linkedin,
     ],
-    "jobTitle": "Software Development Engineer 2",
+    "jobTitle": personalInfo.title,
+    "knowsAbout": skills.map((s) => s.name),
     "worksFor": {
       "@type": "Organization",
       "name": "Zignuts Technolab"
     },
-    "description": personalInfo.bio,
+    description,
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Rajkot",
@@ -131,6 +134,21 @@ export default function RootLayout({
     },
     "email": personalInfo.email,
     "telephone": personalInfo.phone
+  };
+  // The WebSite entry is where Google takes the site name shown above the title.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://sarju-portfolio.vercel.app/#website",
+        "name": personalInfo.name,
+        "alternateName": "Sarju",
+        "url": "https://sarju-portfolio.vercel.app/",
+        "publisher": { "@id": "https://sarju-portfolio.vercel.app/#person" },
+      },
+      person,
+    ],
   };
 
   return (
