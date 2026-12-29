@@ -19,10 +19,31 @@ const categories = Object.keys(LOOK);
 type World = {
   engine: Engine;
   bodies: Body[];
-  toss: (indexes: number[]) => void;
+  /** Float these pills to the top of the box in rows and hold them there. An empty list lets go. */
+  lift: (indexes: number[]) => void;
   grab: (index: number, e: React.PointerEvent) => void;
   stop: () => void;
 };
+
+/** Centers for the given pills, laid out in rows from the top of the box. */
+function rows(box: HTMLElement, pills: HTMLElement[], indexes: number[]) {
+  const style = getComputedStyle(box);
+  const left = parseFloat(style.paddingLeft);
+  const right = box.clientWidth - parseFloat(style.paddingRight);
+  const gap = parseFloat(style.columnGap);
+  let x = left;
+  let y = 0;
+  return indexes.map((i) => {
+    const { offsetWidth: w, offsetHeight: h } = pills[i];
+    if (x > left && x + w > right) {
+      x = left;
+      y += h + gap;
+    }
+    const spot = { x: x + w / 2, y: y + h / 2 };
+    x += w + gap;
+    return spot;
+  });
+}
 
 /** Hand the pills to a physics engine. Their place in the layout stays "home"; only transforms change. */
 async function createWorld(box: HTMLElement, pills: HTMLElement[]): Promise<World> {
@@ -50,11 +71,24 @@ async function createWorld(box: HTMLElement, pills: HTMLElement[]): Promise<Worl
     M.Bodies.rectangle(width + 50, height / 2, 100, height * 4, wall),
   ]);
 
+  const held = new Map<number, { x: number; y: number }>();
+  const letGo = (i: number) => {
+    held.delete(i);
+    bodies[i].collisionFilter.mask = 0xffffffff;
+  };
+
   let raf = 0;
   let last = performance.now();
   const frame = (now: number) => {
     M.Engine.update(engine, Math.min(now - last, 1000 / 60));
     last = now;
+    held.forEach((to, i) => {
+      const b = bodies[i];
+      M.Body.setPosition(b, { x: b.position.x + (to.x - b.position.x) * 0.14, y: b.position.y + (to.y - b.position.y) * 0.14 });
+      M.Body.setAngle(b, b.angle * 0.84);
+      M.Body.setVelocity(b, { x: 0, y: 0 });
+      M.Body.setAngularVelocity(b, 0);
+    });
     bodies.forEach((b, i) => {
       pills[i].style.transform =
         `translate(${b.position.x - homes[i].x}px, ${b.position.y - homes[i].y}px) rotate(${b.angle}rad)`;
@@ -67,13 +101,19 @@ async function createWorld(box: HTMLElement, pills: HTMLElement[]): Promise<Worl
   return {
     engine,
     bodies,
-    toss: (indexes) =>
-      indexes.forEach((i) => {
-        M.Body.setVelocity(bodies[i], { x: (Math.random() - 0.5) * 14, y: -14 - Math.random() * 8 });
-        M.Body.setAngularVelocity(bodies[i], (Math.random() - 0.5) * 0.3);
-      }),
+    lift: (indexes) => {
+      [...held.keys()].forEach(letGo);
+      const spots = rows(box, pills, indexes);
+      indexes.forEach((i, n) => {
+        // Shortest way back to level, however often the pill has rolled over.
+        M.Body.setAngle(bodies[i], Math.atan2(Math.sin(bodies[i].angle), Math.cos(bodies[i].angle)));
+        bodies[i].collisionFilter.mask = 0;
+        held.set(i, spots[n]);
+      });
+    },
     grab: (index, e) => {
       release();
+      letGo(index);
       const at = (ev: { clientX: number; clientY: number }) => {
         const r = box.getBoundingClientRect();
         return {
@@ -117,29 +157,36 @@ export default function Skills() {
   const box = useRef<HTMLUListElement>(null);
   const world = useRef<World | null>(null);
   const wanted = useRef(false);
+  const ready = useRef<Promise<void> | null>(null);
   const seen = useInView(box, { once: true, amount: 0.6 });
   const reduced = useReducedMotion();
   const [loose, setLoose] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
 
   const pills = () => [...box.current!.children] as HTMLElement[];
 
-  const drop = useCallback(async () => {
-    if (wanted.current || !box.current) return;
-    wanted.current = true;
-    setLoose(true);
-    const els = pills();
-    els.forEach((el) => delete el.dataset.settle);
-    const w = await createWorld(box.current, els);
-    // Tidied or unmounted while the engine was loading.
-    if (!wanted.current) w.stop();
-    else world.current = w;
+  const drop = useCallback(() => {
+    ready.current ??= (async () => {
+      if (!box.current) return;
+      wanted.current = true;
+      setLoose(true);
+      const els = pills();
+      els.forEach((el) => delete el.dataset.settle);
+      const w = await createWorld(box.current, els);
+      // Tidied or unmounted while the engine was loading.
+      if (!wanted.current) w.stop();
+      else world.current = w;
+    })();
+    return ready.current;
   }, []);
 
   const tidy = useCallback(() => {
     wanted.current = false;
+    ready.current = null;
     world.current?.stop();
     world.current = null;
     setLoose(false);
+    setActive(null);
     if (!box.current) return;
     pills().forEach((el) => {
       el.dataset.settle = "";
@@ -165,15 +212,24 @@ export default function Skills() {
     return () => {
       removeEventListener("resize", onResize);
       wanted.current = false;
+      ready.current = null;
       world.current?.stop();
       world.current = null;
     };
   }, [tidy]);
 
-  const toss = (category: string) => {
-    const indexes = skills.flatMap((s, i) => (s.category === category ? [i] : []));
-    if (world.current) world.current.toss(indexes);
-    else if (!reduced) drop().then(() => world.current?.toss(indexes));
+  const pick = async (category: string) => {
+    const next = category === active ? null : category;
+    setActive(next);
+    if (reduced) return;
+    const indexes = skills.flatMap((s, i) => (s.category === next ? [i] : []));
+    await drop();
+    world.current?.lift(indexes);
+    if (!next || !box.current) return;
+    // On short screens, scroll just enough to show the whole group above the dock.
+    const last = rows(box.current, pills(), indexes).at(-1)!;
+    const hidden = box.current.getBoundingClientRect().top + last.y + 40 - (innerHeight - 90);
+    if (hidden > 0) scrollBy({ top: hidden, behavior: "smooth" });
   };
 
   return (
@@ -183,7 +239,7 @@ export default function Skills() {
           <div>
             <h2 className="display text-[clamp(2.6rem,8vw,7.5rem)]">Pick up my skills</h2>
             <p className="mt-5 max-w-[48ch] text-lg font-medium md:text-xl">
-              Everything here gets thrown around on real projects. Go on, throw it. Or toss one group at a time:
+              Everything here gets thrown around on real projects. Go on, throw it. Or tap a group to bring it to the top:
             </p>
           </div>
         </div>
@@ -199,10 +255,11 @@ export default function Skills() {
             <button
               key={c}
               type="button"
-              onClick={() => toss(c)}
-              className="flex h-11 cursor-pointer items-center gap-2.5 rounded-full border-2 border-bark px-4 text-[15px] font-semibold transition-transform hover:-translate-y-1 active:translate-y-0"
+              onClick={() => pick(c)}
+              aria-pressed={active === c}
+              className="flex h-11 cursor-pointer items-center gap-2.5 rounded-full border-2 border-bark px-4 text-[15px] font-semibold transition-transform hover:-translate-y-1 active:translate-y-0 aria-pressed:bg-bark aria-pressed:text-white"
             >
-              <span className={`size-4 rounded-full ${LOOK[c]}`} />
+              <span className={`size-4 rounded-full ${LOOK[c]} ${active === c ? "ring-2 ring-white" : ""}`} />
               {c}
             </button>
           ))}
@@ -218,7 +275,9 @@ export default function Skills() {
           <li
             key={s.name}
             onPointerDown={(e) => world.current?.grab(i, e)}
-            className={`pill rounded-full px-5 py-2.5 text-lg font-semibold whitespace-nowrap md:px-8 md:py-4 md:text-3xl ${LOOK[s.category]}`}
+            className={`pill rounded-full px-5 py-2.5 text-lg font-semibold whitespace-nowrap md:px-8 md:py-4 md:text-3xl ${LOOK[s.category]} ${
+              !active ? "" : s.category === active ? `z-10 ${reduced ? "-order-1" : ""}` : "opacity-25"
+            }`}
           >
             {s.name}
           </li>
