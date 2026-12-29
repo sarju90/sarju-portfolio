@@ -22,15 +22,18 @@ I think about the product before the code: who it helps, what it changes for the
 };
 
 export const skills: Skill[] = [
-  { name: "AI Agents", category: "AI Engineering" },
-  { name: "LLM Integration", category: "AI Engineering" },
-  { name: "RAG", category: "AI Engineering" },
+  { name: "Multi-Agent Systems", category: "AI Engineering" },
   { name: "LangGraph", category: "AI Engineering" },
-  { name: "Prompt Engineering", category: "AI Engineering" },
-  { name: "Claude API", category: "AI Engineering" },
-  { name: "OpenAI API", category: "AI Engineering" },
-  { name: "Gemini API", category: "AI Engineering" },
-  { name: "Claude Code", category: "AI Engineering" },
+  { name: "RAG", category: "AI Engineering" },
+  { name: "Vector Search", category: "AI Engineering" },
+  { name: "Tool Calling", category: "AI Engineering" },
+  { name: "Context Engineering", category: "AI Engineering" },
+  { name: "LLM Evaluation", category: "AI Engineering" },
+  { name: "AI Guardrails", category: "AI Engineering" },
+  { name: "Human-in-the-Loop AI", category: "AI Engineering" },
+  { name: "Voice AI", category: "AI Engineering" },
+  { name: "Multimodal AI", category: "AI Engineering" },
+  { name: "Agentic Coding", category: "AI Engineering" },
   { name: "Team Leadership", category: "Leadership and Product" },
   { name: "Client Communication", category: "Leadership and Product" },
   { name: "Product Thinking", category: "Leadership and Product" },
@@ -257,7 +260,7 @@ export const experiences: Experience[] = [
     location: "Gandhinagar, Gujarat",
     duration: "Aug 2025 – Present",
     description: "I lead a team of 4 to 5 engineers building AI-powered products across web and mobile. I work directly with clients to understand the business need, shape the scope and explain trade-offs in plain language, then plan the work, review code and keep releases moving. I stay hands-on too, with React.js, Next.js, a native React Native app and the Python services behind AI agents.",
-    skills: ["Team Leadership", "Client Communication", "Product Thinking", "React.js", "Next.js", "TypeScript", "React Native", "Python", "AI Agents"],
+    skills: ["Team Leadership", "Client Communication", "Product Thinking", "React.js", "Next.js", "TypeScript", "React Native", "Python", "Multi-Agent Systems", "RAG"],
     type: "work"
   },
   {
