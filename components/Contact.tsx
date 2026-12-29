@@ -2,7 +2,7 @@
 
 import { useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, Phone } from "lucide-react";
 import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { personalInfo } from "@/data/portfolio-data";
 import { Glasses, LENS_OFFSET } from "./glasses";
@@ -16,13 +16,36 @@ const links = [
   { label: "WhatsApp", href: personalInfo.whatsapp, icon: FaWhatsapp },
 ];
 
+const direct = [
+  {
+    label: "Call me",
+    what: "phone number",
+    value: personalInfo.phone,
+    href: `tel:${personalInfo.phone.replace(/\s/g, "")}`,
+    icon: Phone,
+    look: "bg-cobalt text-white",
+    badge: "bg-leaf text-bark",
+    motion: "ringing",
+  },
+  {
+    label: "Email me",
+    what: "email address",
+    value: personalInfo.email,
+    href: `mailto:${personalInfo.email}`,
+    icon: Mail,
+    look: "bg-bark text-white",
+    badge: "bg-petal text-bark",
+    motion: "",
+  },
+];
+
 export default function Contact() {
   const root = useRef<HTMLElement>(null);
   const face = useRef<HTMLDivElement>(null);
   const line = useRef<HTMLParagraphElement>(null);
   const inView = useInView(root);
   const reduced = useReducedMotion();
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState("");
 
   useEffect(() => {
     if (!inView || reduced) return;
@@ -64,13 +87,13 @@ export default function Contact() {
     };
   }, [inView, reduced]);
 
-  const copy = async () => {
+  const copy = async ({ value, href }: { value: string; href: string }) => {
     try {
-      await navigator.clipboard.writeText(personalInfo.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      await navigator.clipboard.writeText(value);
+      setCopied(value);
+      setTimeout(() => setCopied(""), 2000);
     } catch {
-      location.href = `mailto:${personalInfo.email}`;
+      location.assign(href);
     }
   };
 
@@ -110,28 +133,32 @@ export default function Contact() {
             I&apos;m here to help.
           </p>
           <div>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b-2 border-bark pb-5">
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="text-[clamp(1.15rem,2.6vw,2.1rem)] font-semibold tracking-tight [overflow-wrap:anywhere] hover:text-cobalt"
-              >
-                {personalInfo.email}
-              </a>
-              <button
-                type="button"
-                onClick={copy}
-                className="flex h-11 cursor-pointer items-center gap-2 rounded-full bg-bark px-5 font-semibold text-white transition-colors hover:bg-cobalt"
-              >
-                {copied ? <Check size={17} /> : <Copy size={17} />}
-                <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
-              </button>
-            </div>
-            <a
-              href={`tel:${personalInfo.phone.replace(/\s/g, "")}`}
-              className="block border-b-2 border-bark py-5 text-[clamp(1.15rem,2.6vw,2.1rem)] font-semibold tracking-tight hover:text-cobalt"
-            >
-              {personalInfo.phone}
-            </a>
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {direct.map((d) => (
+                <li key={d.label} className="relative">
+                  <a
+                    href={d.href}
+                    aria-label={`${d.label}: ${d.value}`}
+                    className={`flex items-center gap-4 rounded-[1.75rem] p-4 pr-18 transition-transform hover:-translate-y-1 active:scale-[0.97] ${d.look}`}
+                  >
+                    <span className={`flex size-16 shrink-0 items-center justify-center rounded-full ${d.badge}`}>
+                      <d.icon size={28} strokeWidth={2.4} className={d.motion} aria-hidden />
+                    </span>
+                    <span className="text-2xl font-semibold tracking-tight whitespace-nowrap">{d.label}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => copy(d)}
+                    aria-label={`Copy ${d.what}`}
+                    title={`Copy ${d.what}`}
+                    className="absolute top-1/2 right-4 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white hover:text-bark"
+                  >
+                    {copied === d.value ? <Check size={18} /> : <Copy size={18} />}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <p role="status" className="sr-only">{copied && `Copied ${copied}`}</p>
             <ul className="mt-6 flex flex-wrap gap-3">
               {links.map(({ label, href, icon: Icon }) => (
                 <li key={label}>

@@ -143,6 +143,19 @@ body {
   }
 }
 
+/* ---------- Contact ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .ringing {
+    animation: ringing 2.8s ease-in-out infinite;
+  }
+}
+
+@keyframes ringing {
+  0%, 24%, 100% { rotate: 0deg; }
+  4%, 12%, 20% { rotate: -16deg; }
+  8%, 16% { rotate: 16deg; }
+}
+
 /* ---------- Skills ---------- */
 .pill {
   touch-action: pan-y;
