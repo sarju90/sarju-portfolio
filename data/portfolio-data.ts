@@ -242,7 +242,7 @@ export const projects: Project[] = [
 
 export const experiences: Experience[] = [
   {
-    title: "Software Development Engineer",
+    title: "Senior Software Development Engineer",
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "Aug 2025 – Present",
@@ -427,6 +427,15 @@ export const sections = [
   { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
+];
+
+export const leadership = [
+  { title: "Set a clear direction", text: "Everyone knows what we are building, who it is for and what comes first." },
+  { title: "Own the outcome", text: "When something slips, I say so early and bring a plan. The credit goes to the team." },
+  { title: "Help people grow", text: "I pair, explain the why in code reviews and hand over real ownership, not only tasks." },
+  { title: "Keep clients in the loop", text: "Plain language, honest estimates and no surprises at the end." },
+  { title: "Decide with reasons", text: "I weigh the options with the team, choose one and explain the trade-off." },
+  { title: "Clear the way", text: "Blockers and vague requirements come to me first, so the team can keep building." },
 ];
 
 export const aiProcess = [

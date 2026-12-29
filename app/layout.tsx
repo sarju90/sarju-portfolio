@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     "Sarju Engineer",
     "Sarju Web Developer",
     "Zignuts Technolab",
-    "Software Development Engineer",
+    "Senior Software Development Engineer",
     "AI Engineer",
     "Senior Full-Stack Engineer",
     "Senior Software Engineer",
@@ -115,7 +115,7 @@ export default function RootLayout({
       personalInfo.github,
       personalInfo.linkedin,
     ],
-    "jobTitle": "Software Development Engineer",
+    "jobTitle": "Senior Software Development Engineer",
     "worksFor": {
       "@type": "Organization",
       "name": "Zignuts Technolab"

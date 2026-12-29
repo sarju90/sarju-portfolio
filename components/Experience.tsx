@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { experiences } from "@/data/portfolio-data";
+import { experiences, leadership } from "@/data/portfolio-data";
 
 const roles = experiences.filter((e) => e.type === "work").reverse();
 
@@ -55,6 +55,24 @@ export default function Experience() {
             <Role key={r.duration} role={r} index={i} />
           ))}
         </ol>
+        <div className="mt-6 rounded-[2rem] bg-leaf p-7 md:p-12">
+          <h3 className="display text-[clamp(2.2rem,5vw,4.5rem)]">How I lead</h3>
+          <ul className="mt-9 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+            {leadership.map((l, i) => (
+              <motion.li
+                key={l.title}
+                initial={{ y: 40, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ type: "spring", stiffness: 120, damping: 16, delay: (i % 3) * 0.08 }}
+                className="border-t-2 border-bark pt-4"
+              >
+                <h4 className="text-2xl leading-tight font-semibold">{l.title}</h4>
+                <p className="mt-2 max-w-[42ch] text-lg">{l.text}</p>
+              </motion.li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
