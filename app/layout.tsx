@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     default: `${personalInfo.name} | ${personalInfo.title}`,
     template: `%s | ${personalInfo.name}`,
   },
-  description: `Sarju Dharsandiya is a Software Development Engineer at Zignuts Technolab in Rajkot, Gujarat. ${personalInfo.tagline}`,
+  description: `Senior full-stack and AI engineer in Rajkot, India, with ${personalInfo.experience} of experience building AI agents, web apps and React Native apps.`,
   keywords: [
     "Sarju Dharsandiya",
     "Sarju",
@@ -44,6 +44,8 @@ export const metadata: Metadata = {
     "Zignuts Technolab",
     "Software Development Engineer",
     "AI Engineer",
+    "Senior Full-Stack Engineer",
+    "Senior Software Engineer",
     "AI-First Software Engineer",
     "React Native Developer",
     "Python Developer",
@@ -65,7 +67,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://sarju-portfolio.vercel.app",
     title: `${personalInfo.name} | ${personalInfo.title}`,
-    description: `Sarju Dharsandiya is a Software Development Engineer at Zignuts Technolab in Rajkot, Gujarat. ${personalInfo.tagline}`,
+    description: `Senior full-stack and AI engineer in Rajkot, India, with ${personalInfo.experience} of experience building AI agents, web apps and React Native apps.`,
     siteName: `${personalInfo.name} Portfolio`,
     images: [
       {
@@ -79,7 +81,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${personalInfo.name} | ${personalInfo.title}`,
-    description: `Sarju Dharsandiya is a Software Development Engineer at Zignuts Technolab in Rajkot, Gujarat. ${personalInfo.tagline}`,
+    description: `Senior full-stack and AI engineer in Rajkot, India, with ${personalInfo.experience} of experience building AI agents, web apps and React Native apps.`,
     images: ["/opengraph-image"],
   },
   robots: {

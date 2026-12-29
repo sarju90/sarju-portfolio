@@ -14,14 +14,6 @@ const groups: { title: string; note: string; rows: Row[] }[] = [
       title: p.title, from: p.provider, when: p.year, description: p.description, tags: p.skills, url: p.credentialUrl,
     })),
   },
-  {
-    title: "Still learning",
-    note: "What I watch and read when nobody is assigning it.",
-    rows: education.lifelong.map((l) => ({
-      title: l.title, from: l.source, when: l.status === "completed" ? "Completed" : "In progress",
-      description: l.description, tags: l.topics, url: l.url,
-    })),
-  },
 ];
 
 export default function Education() {

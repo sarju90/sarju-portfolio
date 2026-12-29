@@ -57,7 +57,7 @@ export default function Dock() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 260, damping: 24 }}
-            className="pointer-events-auto w-full max-w-sm origin-bottom rounded-[2rem] bg-bark p-6 text-white md:hidden"
+            className="pointer-events-auto w-full max-w-sm origin-bottom rounded-[2rem] bg-bark p-6 text-white lg:hidden"
           >
             {sections.map((s) => (
               <li key={s.id}>
@@ -79,13 +79,13 @@ export default function Dock() {
         <a href="#top" aria-label="Back to top" className="flex h-11 items-center rounded-full px-3.5">
           <Glasses id="dock" className="w-11" color="#d3e24b" edge="#fff" />
         </a>
-        <ul className="isolate hidden md:flex">
+        <ul className="isolate hidden lg:flex">
           {sections.map((s) => (
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
                 aria-current={active === s.id ? "location" : undefined}
-                className="relative flex h-11 items-center rounded-full px-3.5 text-[15px] font-medium lg:px-4"
+                className="relative flex h-11 items-center rounded-full px-3.5 text-[15px] font-medium xl:px-4"
               >
                 {active === s.id && (
                   <motion.span
@@ -104,7 +104,7 @@ export default function Dock() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen(!open)}
-          className="flex h-11 cursor-pointer items-center gap-2 px-4 font-medium md:hidden"
+          className="flex h-11 cursor-pointer items-center gap-2 px-4 font-medium lg:hidden"
         >
           {open ? <X size={18} /> : <Menu size={18} />}
           {open ? "Close" : "Menu"}

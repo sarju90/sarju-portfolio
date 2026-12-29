@@ -171,7 +171,7 @@ export default function Hero() {
           </div>
           <Name as="h1" />
           <div className="flex flex-wrap items-end justify-between gap-5">
-            <p className="max-w-[24ch] text-xl leading-snug font-medium md:text-2xl">{personalInfo.tagline}</p>
+            <p className="max-w-[28ch] text-xl leading-snug font-medium md:text-2xl">{personalInfo.tagline}</p>
             <div className="flex flex-wrap gap-3">
               <a href="#projects" className="btn bg-bark text-leaf transition-colors hover:bg-cobalt hover:text-white">
                 See my work <ArrowDown size={18} />
@@ -200,7 +200,7 @@ export default function Hero() {
               </div>
               <Name as="div" />
               <div className="flex flex-wrap items-end justify-between gap-5 text-sm">
-                <p className="max-w-[24ch] text-xl md:text-2xl">{"<p>{tagline}</p>"}</p>
+                <p className="max-w-[28ch] text-xl md:text-2xl">{"<p>{tagline}</p>"}</p>
                 <p className="flex h-[52px] items-center">{'<a href="#projects">'}</p>
               </div>
             </div>

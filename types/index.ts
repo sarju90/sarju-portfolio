@@ -58,18 +58,7 @@ export interface ProfessionalCertification {
   credentialUrl?: string;
 }
 
-export interface LifelongLearning {
-  title: string;
-  source: string;
-  duration: string;
-  status: 'completed' | 'in-progress';
-  description: string;
-  topics?: string[];
-  url?: string;
-}
-
 export interface Education {
   academic: AcademicEducation[];
   professional: ProfessionalCertification[];
-  lifelong: LifelongLearning[];
 }

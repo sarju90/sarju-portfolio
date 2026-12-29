@@ -3,8 +3,8 @@ import { Skill, Project, Experience } from '@/types';
 
 export const personalInfo = {
   name: "Sarju Dharsandiya",
-  title: "AI-First Software Engineer",
-  tagline: "Transforming ideas into seamless digital experiences.",
+  title: "Senior Full-Stack and AI Engineer",
+  tagline: "I build AI products people can trust, from agent to interface.",
   email: "dharsandiyasarju.it@gmail.com",
   phone: "+91 9016161800",
   location: "Rajkot, Gujarat, India",
@@ -12,13 +12,13 @@ export const personalInfo = {
   linkedin: "https://linkedin.com/in/sarju-dharsandiya",
   whatsapp: "https://wa.me/919016161800",
   cv: "https://drive.google.com/file/d/1kIkyRKwbeghlwYsDnRX_1uLluBoLMOX_/view?usp=drive_link",
-  experience: "3+ years",
+  experience: "4+ years",
   education: "B.Tech in Information & Technology",
-  bio: `Hi! I'm Sarju Dharsandiya, a passionate and dedicated software development engineer with a deep love for creating scalable, innovative web solutions. Over the years, I've honed my skills in designing elegant front-end interfaces and building robust back-end systems.
+  bio: `I'm Sarju, a senior full-stack engineer who builds AI products end to end: the agents, the services behind them, and the web and mobile apps people actually touch.
 
-My journey began with a curiosity for technology, which quickly grew into a career that I am immensely proud of. I believe in staying ahead of the curve, continuously learning, and adopting the latest technologies to deliver exceptional results for my clients and projects.
+I started as an intern in 2023 and grew into leading web and mobile development with React, Next.js and React Native, with Python and Node.js behind them. Today most of my work sits where AI meets real users, where an answer has to be useful, permitted and easy to check.
 
-Outside of coding, I enjoy exploring new technologies, contributing to open-source projects, and mentoring aspiring developers to help them achieve their goals.`
+I care about the parts that make software dependable: clear interfaces, access control, tests and honest error states. Outside work I explore new tools and mentor developers who are just starting out.`
 };
 
 export const skills: Skill[] = [
@@ -208,22 +208,6 @@ export const projects: Project[] = [
     isNDA: false
   },
   {
-    title: "Smarty Shop",
-    description: "A fast, mobile-first storefront focused on performance and a smooth path from browsing to cart.",
-    techStack: ["Next.js", "React.js", "TypeScript", "Redux Toolkit", "Tailwind CSS"],
-    image: "/work/smarty-shop.jpg",
-    category: "E-commerce",
-    longDescription: "A storefront built to answer one question: how quick and effortless can online shopping feel? Server rendering and optimized images keep pages fast, filters make a large catalog easy to explore, and the cart responds instantly on any device.",
-    features: [
-      "Server-side rendering and image optimization with Next.js",
-      "Product catalog with categories and filters",
-      "Instant cart updates with Redux Toolkit",
-      "Simulated checkout flow",
-      "Mobile-first responsive design"
-    ],
-    isNDA: false
-  },
-  {
     title: "This Portfolio",
     description: "An interactive site where a pair of glasses reveals the code behind the interface.",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Matter.js"],
@@ -247,7 +231,7 @@ export const experiences: Experience[] = [
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "Aug 2025 – Present",
-    description: "Building AI-powered products across web, mobile and backend. I develop web applications with React.js and Next.js, a fully native React Native app for iOS and Android, and Python services behind AI agents. I work closely with designers and backend teams to ship clean, accessible interfaces.",
+    description: "Leading development of AI-powered products across web and mobile. I build web applications with React.js and Next.js, a fully native React Native app for iOS and Android, and contribute to the Python services behind AI agents, including access control, encryption and API performance. I work closely with designers and backend teams from first idea to release.",
     skills: ["React.js", "Next.js", "TypeScript", "React Native", "Python", "Django", "AI Agents", "LLM Integration"],
     type: "work"
   },
@@ -256,7 +240,7 @@ export const experiences: Experience[] = [
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "Aug 2023 – June 2025",
-    description: "Worked as Junior Software Development Engineer, contributing to various web development projects. Assisted in building responsive UIs and integrating APIs using React.js. Gained hands-on experience with JavaScript, state management, and frontend workflows.",
+    description: "Built client-facing SaaS and e-commerce products with React.js and Next.js. Delivered role-based interfaces, API integrations, analytics dashboards and right-to-left language support, and took features from design through to release.",
     skills: ["React.js", "Next.js", "TypeScript", "HTML5", "CSS3", "JavaScript (ES6+)", "Git"],
     type: "work"
   },
@@ -265,7 +249,7 @@ export const experiences: Experience[] = [
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "Jan 2023 – June 2023",
-    description: "Worked as an intern, contributing to various web development projects. Assisted in building responsive UIs and integrating APIs using React.js. Gained hands-on experience with JavaScript, state management, and basic frontend workflows.",
+    description: "Built responsive interfaces and connected them to APIs with React.js on live client projects, and earned a full-time engineering role.",
     skills: ["HTML5", "CSS3", "JavaScript (ES6+)", "React.js", "Git"],
     type: "work"
   },
@@ -341,79 +325,28 @@ export const education = {
       provider: "Meta (Facebook)",
       year: "2023",
       description: "Comprehensive certification covering advanced React concepts, performance optimization techniques, and modern development practices.",
-      skills: ["React.js", "React Hooks", "Context API", "Performance Optimization"],
-      credentialUrl: "https://www.coursera.org/account/accomplishments/professional-cert/react"
+      skills: ["React.js", "React Hooks", "Context API", "Performance Optimization"]
     },
     {
       title: "Next.js Conference 2023",
       provider: "Vercel",
       year: "Oct 2023",
       description: "Attended virtual conference learning about latest Next.js features, performance improvements, and modern deployment strategies.",
-      skills: ["Next.js 14", "App Router", "Server Components", "Edge Runtime"],
-      credentialUrl: "https://nextjs.org/conf"
+      skills: ["Next.js 14", "App Router", "Server Components", "Edge Runtime"]
     },
     {
       title: "Frontend Masters Workshop",
       provider: "Frontend Masters",
       year: "2023",
       description: "Intensive workshop covering advanced frontend development techniques, testing strategies, and modern tooling.",
-      skills: ["TypeScript", "Testing", "Performance", "Accessibility"],
-      credentialUrl: "https://frontendmasters.com/"
+      skills: ["TypeScript", "Testing", "Performance", "Accessibility"]
     },
     {
       title: "JavaScript Algorithms Bootcamp",
       provider: "Udemy",
       year: "2022",
       description: "Intensive bootcamp focusing on algorithmic thinking, data structure implementation, and coding interview preparation.",
-      skills: ["Algorithms", "Data Structures", "Problem Solving", "Big O Notation"],
-      credentialUrl: "https://www.udemy.com/certificate/javascript-algorithms"
-    }
-  ],
-  lifelong: [
-    {
-      title: "Supabase Crash Course - Build a Full Stack App",
-      source: "YouTube / Video",
-      duration: "Ongoing",
-      status: "in-progress" as const,
-      description: "Comprehensive introduction to Supabase. This full course covers database management, authentication, and standard backend patterns for modern web apps.",
-      topics: ["Supabase", "Database Design", "Auth & RLS", "PostgreSQL"],
-      url: "https://youtu.be/Q7P20fHJlm4?si=7H_bJK62iJloU2ZI"
-    },
-    {
-      title: "React Native CLI - Step by Step",
-      source: "YouTube / Hitesh Choudhary",
-      duration: "Ongoing",
-      status: "in-progress" as const,
-      description: "A complete playlist by Hitesh Choudhary covering React Native CLI. Learning to build native Android and iOS apps with advanced concepts and hooks.",
-      topics: ["React Native", "Mobile Dev", "Hooks", "Native Modules"],
-      url: "https://www.youtube.com/playlist?list=PLRAV69dS1uWSjBBJ-egNNOd4mdblt1P4c"
-    },
-    {
-      title: "Next.js Full Course - Beginner to Advanced (7 Hrs)",
-      source: "YouTube / Codevolution",
-      duration: "Completed",
-      status: "completed" as const,
-      description: "The complete guide by Codevolution. A 7-hour deep dive covering every aspect of Next.js from routing and rendering to advanced server actions and deployment.",
-      topics: ["Next.js 15", "App Router", "Server Components", "Data Fetching"],
-      url: "https://www.youtube.com/watch?v=ZjAqacIC_3c"
-    },
-    {
-      title: "Namaste JavaScript (Advanced JS)",
-      source: "YouTube / Akshay Saini",
-      duration: "Completed",
-      status: "completed" as const,
-      description: "Mastering the core engines of JavaScript. Deep understanding of Hoisting, Closures, Event Loop, Prototypes, and Asynchronous JS under the hood.",
-      topics: ["Closures", "Event Loop", "Promises", "Execution Context"],
-      url: "https://www.youtube.com/playlist?list=PLlasXeu85E9cQ32gLCvAvr9vNaUccPVNP"
-    },
-    {
-      title: "System Design Primer",
-      source: "GitHub / YouTube",
-      duration: "Completed",
-      status: "completed" as const,
-      description: "Learning how to design large-scale systems. Covering load balancing, caching strategies, database sharding, and microservices architecture.",
-      topics: ["Scalability", "System Architecture", "Load Balancing", "Caching"],
-      url: "https://github.com/donnemartin/system-design-primer"
+      skills: ["Algorithms", "Data Structures", "Problem Solving", "Big O Notation"]
     }
   ]
 };
@@ -429,7 +362,27 @@ export const sections = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
+  { id: "process", label: "AI Process" },
   { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
+];
+
+export const aiProcess = [
+  {
+    title: "Specify first",
+    text: "I write down the behavior, the limits and what done looks like before any code exists. A clear spec is what turns a coding agent from a guesser into a teammate.",
+  },
+  {
+    title: "Delegate in parallel",
+    text: "I split work into independent pieces and run coding agents side by side, each in its own branch with shared project rules, so speed never costs consistency.",
+  },
+  {
+    title: "Keep facts out of the model",
+    text: "In the products I build, AI understands and explains. Prices, limits and permissions come from rules and data that can be traced and tested.",
+  },
+  {
+    title: "Verify everything",
+    text: "I review the changes, run the tests and use the feature myself before it ships. If I can't explain a line, it doesn't go in.",
+  },
 ];
