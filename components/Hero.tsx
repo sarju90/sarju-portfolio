@@ -41,39 +41,58 @@ type Developer = {
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
-/** Stretch each line of the name to the full width using the font's own width axis. */
+const CAP = 0.74; // height of a capital letter, in ems
+
+/**
+ * Fill the width with both names using the font's own width axis. The first name takes the height;
+ * the longer surname stays smaller so its letters keep an open, readable shape.
+ */
 function fitName(root: HTMLElement) {
   const lines = [...root.querySelectorAll<HTMLElement>(".hero-line")];
   const box = lines[0].parentElement!;
   const width = box.clientWidth;
-  const target = (box.clientHeight / LINES.length) * 1.18;
+  const narrow = width < 700;
+  let room = box.clientHeight * 0.94;
 
-  LINES.forEach((_, i) => {
+  // The code layer has shorter text around the name, so give it the same rows or the letters drift apart.
+  const [seen, source] = root.querySelectorAll<HTMLElement>(".hero-layer");
+  source.style.gridTemplateRows = getComputedStyle(seen).gridTemplateRows;
+
+  const fit = (i: number, narrowest: number, height: number, maxTall: number) => {
     const el = lines[i];
     const measure = (stretch: number) => {
       el.style.fontSize = "100px";
       el.style.fontStretch = `${stretch}%`;
       return el.offsetWidth / 100;
     };
-    // Tallest size that still fits at the narrowest width, then widen to fill.
-    const size = Math.min(target, width / measure(50));
-    let lo = 50;
+    // Tallest size that still fits at the narrowest allowed width, then widen to fill.
+    const size = Math.min(height / CAP, width / measure(narrowest));
+    let lo = narrowest;
     let hi = 150;
     for (let n = 0; n < 9; n++) {
       const mid = (lo + hi) / 2;
       if (measure(mid) * size > width) hi = mid;
       else lo = mid;
     }
-    // On phones the line runs out of width first, so make up the height.
-    const tall = Math.min(1.7, Math.max(1, target / size));
+    // On phones the first name runs out of width first, so make up some of the height.
+    const tall = Math.min(maxTall, Math.max(1, height / (CAP * size)));
     // Both layers get identical values so they stay in register.
     for (const layer of [el, lines[i + LINES.length]]) {
       layer.style.fontSize = `${size}px`;
       layer.style.fontStretch = `${lo}%`;
       layer.style.transform = `scaleY(${tall})`;
-      layer.style.marginBlock = `${(0.74 * size * (tall - 1)) / 2}px`;
+      layer.style.marginBlock = `${(CAP * size * (tall - 1)) / 2}px`;
     }
-  });
+    return CAP * size * tall;
+  };
+
+  for (let i = LINES.length - 1; i > 0; i--) room -= fit(i, 108, room * 0.3, 1) * 1.35;
+  fit(0, narrow ? 56 : 72, room, narrow ? 1.6 : 1);
+
+  // Where the glasses rest: the middle of the first name, clear of the surname.
+  const first = lines[0].getBoundingClientRect();
+  const stage = seen.getBoundingClientRect();
+  return (first.top + first.height / 2 - stage.top) / stage.height;
 }
 
 function Name({ as: Tag }: { as: "h1" | "div" }) {
@@ -99,12 +118,15 @@ export default function Hero() {
   const frame = useRef<SVGGElement>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
   const pos = useRef({ x: NaN, y: -300, r: -0.5 });
+  const restY = useRef(0.4);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: root, offset: ["start start", "end end"] });
 
   useEffect(() => {
     const el = root.current!;
-    const fit = () => fitName(el);
+    const fit = () => {
+      restY.current = fitName(el);
+    };
     const ro = new ResizeObserver(fit);
     ro.observe(el.querySelector(".hero-name")!);
     document.fonts.ready.then(fit);
@@ -123,7 +145,7 @@ export default function Hero() {
     const narrow = w < 700;
     const rest = {
       x: w * (0.5 + Math.sin(t * 0.55) * (narrow ? 0.12 : 0.05)),
-      y: h * (0.44 + Math.sin(t * 0.8) * (narrow ? 0.12 : 0.025)),
+      y: h * (restY.current + Math.sin(t * 0.8) * (narrow ? 0.04 : 0.025)),
     };
     const goal = pointer.current ?? rest;
     const ease = reduced ? 1 : 1 - Math.exp(-delta / 130);
