@@ -51,7 +51,7 @@ export const skills: Skill[] = [
 
 export const projects: Project[] = [
   {
-    title: "Asset & Work Order Management Platform", // QUIQFLOW
+    title: "Asset & Work Order Management Platform",
     description: "A SaaS-based platform for streamlining assets, work orders, and team management across multiple locations.",
     techStack: ["Next.js", "TypeScript", "Semantic UI", "ApexCharts", "Firebase", "Context API"],
     category: "SaaS Platform",
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     isNDA: true
   },
   {
-    title: "B2B & B2C E-commerce Platform", // KMQ
+    title: "B2B & B2C E-commerce Platform",
     description: "A dynamic e-commerce platform catering to everyday needs with real-time sync and role-specific pricing.",
     techStack: ["React.js", "Node.js", "Rest API"],
     category: "E-commerce",
@@ -82,7 +82,7 @@ export const projects: Project[] = [
     isNDA: true
   },
   {
-    title: "Luxury Resort Booking System", // Pitka Bay
+    title: "Luxury Resort Booking System",
     description: "A specialized resort booking platform for reserving marinas, boats, rooms, and event spaces.",
     techStack: ["React.js", "Node.js", "PayFast"],
     category: "Hospitality",
@@ -97,11 +97,11 @@ export const projects: Project[] = [
     isNDA: true
   },
   {
-    title: "AI-Driven Resource Management Platform", // Mosaic
+    title: "AI-Driven Resource Management Platform",
     description: "An advanced AI-driven resource management platform designed to help businesses optimize project planning.",
     techStack: ["React", "Redux", "TypeScript", "Ant Design", "Styled Components", "TanStack Query", "Cypress"],
     category: "Resource Management",
-    longDescription: "Mosaic is a comprehensive resource and project management software designed to optimize team productivity, enhance project profitability, and streamline operations. It features predictive resource demand forecasting, smart team assignments, Gantt charts for project planning, and real-time analytics dashboards.",
+    longDescription: "A comprehensive AI-driven resource and project management platform designed to optimize team productivity, enhance project profitability, and streamline operations. It features predictive resource demand forecasting, smart team assignments, Gantt charts for project planning, and real-time analytics dashboards.",
     features: [
       "Resource Planning & Capacity Management for balanced distribution",
       "Project Planning with Gantt charts and task dependencies",
