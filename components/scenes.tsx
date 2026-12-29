@@ -146,7 +146,7 @@ const SCENES: Record<string, () => ReactNode> = {
   "SaaS Platform": WorkOrders,
   "E-commerce": Pricing,
   Hospitality: Marina,
-  "Resource Management": Planning,
+  "AI and Resource Planning": Planning,
   "Event Management": Tickets,
   Portfolio: Specs,
 };

@@ -49,137 +49,133 @@ export const skills: Skill[] = [
   { name: "React Native", category: "Mobile" },
 ];
 
+// Client work is described by what it does. Never name the client, here or in comments.
 export const projects: Project[] = [
   {
-    title: "Asset & Work Order Management Platform",
-    description: "A SaaS-based platform for streamlining assets, work orders, and team management across multiple locations.",
-    techStack: ["Next.js", "TypeScript", "Semantic UI", "ApexCharts", "Firebase", "Context API"],
-    category: "SaaS Platform",
-    longDescription: "A powerful SaaS-based platform designed to streamline asset, part, people, and work order management across multiple locations. It empowers organizations to efficiently assign tasks, monitor team performance, and manage inventories with location-based precision. With a robust role-based permission system, users have access strictly according to their roles, enhancing data integrity and control.",
+    title: "AI-Driven Resource Management Platform",
+    description: "Forecasts resource demand and recommends who should work on what, so teams can plan ahead instead of reacting.",
+    techStack: ["React", "TypeScript", "Redux", "TanStack Query", "Ant Design", "Styled Components", "Cypress"],
+    category: "AI and Resource Planning",
+    longDescription: "An AI-driven platform that helps businesses decide how to staff their projects. It predicts future resource demand, suggests smart team assignments, and puts capacity, budgets and timelines in one place. The interface turns those predictions into something a manager can act on: interactive Gantt charts, live dashboards and clear workload views.",
     features: [
-      "Frontend with role and permission based access structure",
-      "Built using Semantic UI React for a consistent, responsive design",
-      "React ApexCharts integration for advanced data visualization",
-      "Firebase integration for real-time push notifications",
-      "Localization and RTL Support",
-      "State management via Context API for efficient app flow"
+      "Predictive forecasting of future resource demand",
+      "Smart team assignments that balance workload and capacity",
+      "Interactive Gantt charts with task dependencies",
+      "Real-time dashboards for utilization, budget and time",
+      "Templates and automation for repeatable workflows",
+      "Integrations with QuickBooks and Asana",
+      "End-to-end test coverage with Cypress"
+    ],
+    isNDA: true
+  },
+  {
+    title: "Asset & Work Order Management Platform",
+    description: "One system for assets, parts, people and work orders across many locations, with access controlled by role.",
+    techStack: ["Next.js", "TypeScript", "Firebase", "ApexCharts", "Semantic UI", "Context API"],
+    category: "SaaS Platform",
+    longDescription: "A multi-location SaaS platform that replaces scattered tracking with one source of truth for operations teams. Managers assign work, follow team performance and control inventory for each location, while a detailed permission system makes sure every person sees only what their role allows.",
+    features: [
+      "Role and permission based access across the whole interface",
+      "Real-time push notifications through Firebase",
+      "Performance and inventory analytics with ApexCharts",
+      "Localization with full right-to-left language support",
+      "Location-level tracking of assets, parts and people",
+      "Predictable shared state with the Context API"
     ],
     isNDA: true
   },
   {
     title: "B2B & B2C E-commerce Platform",
-    description: "A dynamic e-commerce platform catering to everyday needs with real-time sync and role-specific pricing.",
-    techStack: ["React.js", "Node.js", "Rest API"],
+    description: "One storefront serving trade and retail customers, each with their own pricing and always-current stock.",
+    techStack: ["React.js", "Node.js", "REST API"],
     category: "E-commerce",
-    longDescription: "A dynamic B2B and B2C e-commerce platform designed to cater to a wide range of everyday needs. Built for a seamless shopping experience, the platform features intuitive navigation, regional customization, and a user-friendly interface. It supports multiple local payment gateways, real-time stock syncing via cron jobs, and custom Excel reporting.",
+    longDescription: "A full-stack commerce platform that serves business and retail buyers from a single codebase. Prices change with the customer's role, stock and pricing stay in step with third-party systems through scheduled jobs, and regional customization and local payment gateways make checkout feel native to each market.",
     features: [
-      "B2B & B2C customer support with role-specific pricing",
-      "Local payment gateway integrations",
-      "Real-time stock and pricing updates via third-party APIs",
-      "Scheduled cron jobs for live data syncing",
-      "Custom Excel report and order summary generation"
+      "Role-specific pricing for business and retail customers",
+      "Automated stock and price syncing with third-party APIs",
+      "Scheduled background jobs that keep data current",
+      "Multiple local payment gateway integrations",
+      "Custom Excel reports and order summaries"
     ],
     isNDA: true
   },
   {
     title: "Luxury Resort Booking System",
-    description: "A specialized resort booking platform for reserving marinas, boats, rooms, and event spaces.",
+    description: "Real-time booking for marinas, boats, rooms and event spaces, with payment and approvals built in.",
     techStack: ["React.js", "Node.js", "PayFast"],
     category: "Hospitality",
-    longDescription: "A specialized resort booking platform designed for an exclusive location. It allows users to seamlessly book facilities such as marinas, boats, rooms, and event spaces directly through the website. The platform supports two panels—Admin and Client—for efficient management, personalized bookings, and secure online payments.",
+    longDescription: "A booking platform that brings four very different kinds of reservation into one simple flow. Guests check live availability on a calendar and pay securely online, while staff manage facilities, approvals and bookings from a dedicated admin panel.",
     features: [
-      "Dual-panel system: Admin and Client dashboards",
-      "Calendar-based booking system for real-time availability",
-      "Secure PayFast integration for seamless online payments",
-      "Real-time facility status and availability updates",
-      "Role-based management for booking approvals"
+      "Calendar booking with real-time availability",
+      "Separate guest and admin panels",
+      "Secure online payments through PayFast",
+      "Role-based approval workflow for bookings",
+      "Live status updates for every facility"
     ],
     isNDA: true
   },
   {
-    title: "AI-Driven Resource Management Platform",
-    description: "An advanced AI-driven resource management platform designed to help businesses optimize project planning.",
-    techStack: ["React", "Redux", "TypeScript", "Ant Design", "Styled Components", "TanStack Query", "Cypress"],
-    category: "Resource Management",
-    longDescription: "A comprehensive AI-driven resource and project management platform designed to optimize team productivity, enhance project profitability, and streamline operations. It features predictive resource demand forecasting, smart team assignments, Gantt charts for project planning, and real-time analytics dashboards.",
-    features: [
-      "Resource Planning & Capacity Management for balanced distribution",
-      "Project Planning with Gantt charts and task dependencies",
-      "Budget & Time Tracking for financial control",
-      "Real-time Reporting & Dashboards",
-      "Templates & Automation for streamlining workflows",
-      "Team Collaboration tools",
-      "Integrations with QuickBooks and Asana"
-    ],
-    isNDA: true
-  },
-  {
-    title: "Smarty Shop",
-    description: "A feature-rich e-commerce platform designed for performance and scalability.",
-    techStack: ["React.js", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS"],
-    liveUrl: "https://smarty-shop.vercel.app/",
-    image: "/work/smarty-shop.jpg",
+    title: "Shofy",
+    description: "A full-stack commerce product: customer storefront, admin dashboard, payments and order tracking.",
+    techStack: ["Next.js", "TypeScript", "MongoDB", "Stripe", "Redux Toolkit", "Cloudinary"],
+    image: "/work/shofy.jpg",
     category: "E-commerce",
-    longDescription: "Smarty Shop is a modern, high-performance e-commerce application built to deliver a seamless shopping experience. It features a responsive design that adapts perfectly to all devices, an intuitive product catalog with advanced filtering, and a robust cart management system. The platform focuses on speed, accessibility, and user engagement, making online shopping effortless and enjoyable.",
+    longDescription: "A complete commerce product built end to end, from the database to the checkout button. Shoppers get a fast storefront with secure payments and order tracking. Merchants get an admin dashboard to run products, inventory and orders without touching code.",
     features: [
-      "Responsive & Mobile-First Design for all devices",
-      "Dynamic Product Catalog with categories and filters",
-      "Real-time Cart Management with localized state",
-      "Seamless Checkout Process simulation",
-      "Optimized Performance using Next.js Image and SSR",
-      "Interactive UI components with smooth animations"
+      "Full-stack architecture with a dedicated admin panel",
+      "Secure payments with Stripe",
+      "Order tracking and history for customers",
+      "Product and inventory management for merchants",
+      "Optimized image delivery through Cloudinary",
+      "Global state management with Redux Toolkit"
     ],
     isNDA: false
   },
   {
     title: "EventHive",
-    description: "A comprehensive event management solution for organizing and tracking events.",
+    description: "Create, discover and sell tickets to events, with authentication, search and payments in one product.",
     techStack: ["Next.js", "TypeScript", "MongoDB", "Stripe", "NextAuth"],
-    // Hidden while the deployment returns a 500. Restore once it is back up:
-    // liveUrl: "https://sarju-eventhive.vercel.app/",
     category: "Event Management",
-    longDescription: "EventHive is an advanced event management platform that empowers users to create, discover, and manage events with ease. It integrates secure payment processing with Stripe, robust user authentication, and a dynamic database for real-time event tracking. Whether organizing a small meetup or a large conference, EventHive provides the tools needed for success.",
+    longDescription: "A full-stack event platform covering the whole journey, from publishing an event to selling the last ticket. Organizers create and manage events with a rich text editor, attendees find them through search and filters, and Stripe handles ticket payments.",
     features: [
-      "Secure User Authentication via Clerk/NextAuth",
-      "Create, Update, and Delete Events with rich text editors",
-      "Integrated Stripe Payments for ticket sales",
-      "Advanced Search & Filtering for finding events",
-      "User Dashboard for managing booked and organized events",
-      "Responsive Layout tailored for mobile and desktop"
+      "Secure user authentication",
+      "Event creation and editing with rich text",
+      "Ticket sales through Stripe",
+      "Advanced search and filtering",
+      "Personal dashboard for booked and organized events",
+      "Responsive layout for mobile and desktop"
     ],
     isNDA: false
   },
   {
-    title: "Shofy",
-    description: "A premium full-stack e-commerce solution with admin dashboard and secure payments.",
-    techStack: ["Next.js", "TypeScript", "MongoDB", "Stripe", "Redux", "Cloudinary"],
-    liveUrl: "https://shofy-frontend.vercel.app/",
-    image: "/work/shofy.jpg",
+    title: "Smarty Shop",
+    description: "A fast, mobile-first storefront focused on performance and a smooth path from browsing to cart.",
+    techStack: ["Next.js", "React.js", "TypeScript", "Redux Toolkit", "Tailwind CSS"],
+    image: "/work/smarty-shop.jpg",
     category: "E-commerce",
-    longDescription: "Shofy is a complete full-stack e-commerce ecosystem featuring a modern storefront and a powerful admin dashboard. It supports secure payment gateways, order tracking, and inventory management. Designed with a focus on UX/UI, Shofy ensures a premium shopping experience while providing merchants with the tools to manage their business efficiently.",
+    longDescription: "A storefront built to answer one question: how quick and effortless can online shopping feel? Server rendering and optimized images keep pages fast, filters make a large catalog easy to explore, and the cart responds instantly on any device.",
     features: [
-      "Full-Stack Architecture with dedicated Admin Panel",
-      "Secure Payment Processing with Stripe integration",
-      "Order Tracking & History for customers",
-      "Inventory & Product Management for admins",
-      "Cloudinary integration for optimized image media",
-      "Global State Management using Redux Toolkit"
+      "Server-side rendering and image optimization with Next.js",
+      "Product catalog with categories and filters",
+      "Instant cart updates with Redux Toolkit",
+      "Simulated checkout flow",
+      "Mobile-first responsive design"
     ],
     isNDA: false
   },
   {
-    title: "Portfolio Website",
-    description: "A personal showcase of professional work, skills, and technical expertise.",
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    title: "This Portfolio",
+    description: "An interactive site where a pair of glasses reveals the code behind the interface.",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Matter.js"],
     category: "Portfolio",
-    longDescription: "This portfolio website is a personal brand showcase designed to highlight technical skills, professional experience, and creative projects. Built with modern web technologies, it lets visitors look at the interface through a pair of glasses and see the code behind it, with physics-driven skills, scroll-led storytelling and type that stretches as you move.",
+    longDescription: "You are looking at it. Visitors view the interface through a pair of glasses and see the code layer underneath, throw skills around in a physics simulation, and scroll through type that stretches as they move. All of it works from the keyboard and calms down for people who prefer less motion.",
     features: [
       "Interactive glasses that reveal the source layer",
-      "Scroll-driven motion using Framer Motion",
-      "Fully Responsive Design for all screen sizes",
-      "SEO Optimized content and metadata",
-      "Horizontal project gallery with detailed modals",
-      "Contact integration and social media links"
+      "Real-time physics for the skills section",
+      "Scroll-driven storytelling with Framer Motion",
+      "Variable type that responds to scroll and pointer",
+      "Reduced-motion and keyboard support",
+      "Search and social sharing metadata"
     ],
     isNDA: false
   }
@@ -249,12 +245,6 @@ export const education = {
         "Active member of coding club and tech societies",
         "Participated in multiple hackathons and coding competitions",
         "Led team projects and collaborative development initiatives"
-      ],
-      projects: [
-        { name: "Shofy - Full-Stack E-commerce Platform", url: "https://shofy-frontend.vercel.app/" },
-        { name: "EventHive - Event Management Platform", url: "https://sarju-eventhive.vercel.app/" },
-        { name: "Smarty Shop - E-commerce Platform", url: "https://smarty-shop.vercel.app/" },
-        { name: "Portfolio Website with Responsive Design", url: "#" }
       ]
     },
     {
