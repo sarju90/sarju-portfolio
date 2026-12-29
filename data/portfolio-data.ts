@@ -241,7 +241,7 @@ export const projects: Project[] = [
 
 export const experiences: Experience[] = [
   {
-    title: "Senior Software Development Engineer",
+    title: "Software Development Engineer 2",
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "Aug 2025 – Present",

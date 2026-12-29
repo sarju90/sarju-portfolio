@@ -116,7 +116,7 @@ export default function RootLayout({
       personalInfo.github,
       personalInfo.linkedin,
     ],
-    "jobTitle": "Senior Software Development Engineer",
+    "jobTitle": "Software Development Engineer 2",
     "worksFor": {
       "@type": "Organization",
       "name": "Zignuts Technolab"
