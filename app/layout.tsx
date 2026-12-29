@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     default: `${personalInfo.name} | ${personalInfo.title}`,
     template: `%s | ${personalInfo.name}`,
   },
-  description: `Senior AI software engineer in Rajkot, India, with ${personalInfo.experience} of experience building AI agents, web apps and React Native apps.`,
+  description: `Senior AI-powered software development engineer in Rajkot, India, with ${personalInfo.experience} of experience building AI agents, web apps and React Native apps.`,
   keywords: [
     "Sarju Dharsandiya",
     "Sarju",
@@ -43,6 +43,7 @@ export const metadata: Metadata = {
     "Sarju Web Developer",
     "Zignuts Technolab",
     "Senior Software Development Engineer",
+    "Senior AI Software Engineer",
     "AI Engineer",
     "Senior Full-Stack Engineer",
     "Senior Software Engineer",
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://sarju-portfolio.vercel.app",
     title: `${personalInfo.name} | ${personalInfo.title}`,
-    description: `Senior AI software engineer in Rajkot, India, with ${personalInfo.experience} of experience building AI agents, web apps and React Native apps.`,
+    description: `Senior AI-powered software development engineer in Rajkot, India, with ${personalInfo.experience} of experience building AI agents, web apps and React Native apps.`,
     siteName: `${personalInfo.name} Portfolio`,
     images: [
       {
@@ -81,7 +82,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${personalInfo.name} | ${personalInfo.title}`,
-    description: `Senior AI software engineer in Rajkot, India, with ${personalInfo.experience} of experience building AI agents, web apps and React Native apps.`,
+    description: `Senior AI-powered software development engineer in Rajkot, India, with ${personalInfo.experience} of experience building AI agents, web apps and React Native apps.`,
     images: ["/opengraph-image"],
   },
   robots: {

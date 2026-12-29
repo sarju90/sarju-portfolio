@@ -3,7 +3,7 @@ import { Skill, Project, Experience } from '@/types';
 
 export const personalInfo = {
   name: "Sarju Dharsandiya",
-  title: "Senior AI Software Engineer",
+  title: "Senior AI-Powered Software Development Engineer",
   tagline: "I build AI products people can trust, from agent to interface.",
   email: "dharsandiyasarju.it@gmail.com",
   phone: "+91 9016161800",
@@ -14,7 +14,7 @@ export const personalInfo = {
   cv: "https://drive.google.com/file/d/1kIkyRKwbeghlwYsDnRX_1uLluBoLMOX_/view?usp=drive_link",
   experience: "4+ years",
   education: "B.Tech in Information & Technology",
-  bio: `I'm Sarju, a senior AI software engineer who builds full-stack products end to end: the agents, the services behind them, and the web and mobile apps people actually touch.
+  bio: `I'm Sarju, a senior AI-powered software development engineer who builds full-stack products end to end: the agents, the services behind them, and the web and mobile apps people actually touch.
 
 I started as an intern in 2023 and now lead a team of 4 to 5 engineers across React, Next.js, React Native and Python. I work directly with clients: I listen for the problem behind the request, agree on what matters most, and turn it into a plan the team can ship.
 
