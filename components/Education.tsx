@@ -4,15 +4,16 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { education } from "@/data/portfolio-data";
 
-type Row = { title: string; from: string; when: string; description: string; tags: string[]; url?: string };
-
-const groups: { title: string; note: string; rows: Row[] }[] = [
+const groups = [
   {
-    title: "Courses and events",
-    note: "Certifications, workshops and industry training.",
-    rows: education.professional.map((p) => ({
-      title: p.title, from: p.provider, when: p.year, description: p.description, tags: p.skills, url: p.credentialUrl,
-    })),
+    title: "AI learning path",
+    note: "What I'm studying now and next: agents, RAG, MCP and the Python behind them.",
+    rows: education.learning,
+  },
+  {
+    title: "Completed",
+    note: "Courses and guides I have finished.",
+    rows: education.professional,
   },
 ];
 
@@ -71,17 +72,17 @@ export default function Education() {
                   <summary className="grid grid-cols-[1fr_auto] items-center gap-x-5 py-5 transition-[padding,background-color] duration-300 hover:bg-white hover:px-5 group-open:px-5 md:grid-cols-[1fr_9rem_auto]">
                     <span>
                       <span className="block text-xl leading-snug font-semibold md:text-2xl">{r.title}</span>
-                      <span>{r.from}</span>
+                      <span>{r.provider}</span>
                     </span>
-                    <span className="max-md:col-start-1 max-md:row-start-2 md:text-right">{r.when}</span>
+                    <span className="max-md:col-start-1 max-md:row-start-2 md:text-right">{r.year}</span>
                     <Plus className="plus transition-transform duration-300" size={26} aria-hidden />
                   </summary>
                   <div className="max-w-[68ch] px-5 pb-7">
                     <p>{r.description}</p>
-                    <p className="mt-3 font-semibold">{r.tags.join(", ")}</p>
-                    {r.url && (
+                    <p className="mt-3 font-semibold">{r.skills?.join(", ")}</p>
+                    {r.credentialUrl && (
                       <a
-                        href={r.url}
+                        href={r.credentialUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-semibold underline decoration-2 underline-offset-4 hover:text-cobalt"

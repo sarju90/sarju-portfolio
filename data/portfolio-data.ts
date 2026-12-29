@@ -305,32 +305,78 @@ export const education = {
       credentialUrl: "https://thingqbator.s3.ap-south-1.amazonaws.com/1769337342198_SarjuDharsandiya_Course-Excellence.pdf"
     },
     {
-      title: "Advanced React.js Development",
-      provider: "Meta (Facebook)",
-      year: "2023",
-      description: "Comprehensive certification covering advanced React concepts, performance optimization techniques, and modern development practices.",
-      skills: ["React.js", "React Hooks", "Context API", "Performance Optimization"]
+      title: "React Native Mastery",
+      provider: "Hitesh Choudhary, YouTube",
+      year: "Completed",
+      description: "A project-based series on building native iOS and Android apps with React Native, from first screen to native modules.",
+      skills: ["React Native", "iOS", "Android", "Native Modules"],
+      credentialUrl: "https://www.youtube.com/playlist?list=PLRAV69dS1uWSjBBJ-egNNOd4mdblt1P4c"
     },
     {
-      title: "Next.js Conference 2023",
-      provider: "Vercel",
-      year: "Oct 2023",
-      description: "Attended virtual conference learning about latest Next.js features, performance improvements, and modern deployment strategies.",
-      skills: ["Next.js 14", "App Router", "Server Components", "Edge Runtime"]
+      title: "Full-Stack Apps with Supabase",
+      provider: "YouTube",
+      year: "Completed",
+      description: "Database design, authentication and row-level security on PostgreSQL.",
+      skills: ["PostgreSQL", "Supabase", "Authentication", "Row-Level Security"],
+      credentialUrl: "https://youtu.be/Q7P20fHJlm4"
     },
     {
-      title: "Frontend Masters Workshop",
-      provider: "Frontend Masters",
-      year: "2023",
-      description: "Intensive workshop covering advanced frontend development techniques, testing strategies, and modern tooling.",
-      skills: ["TypeScript", "Testing", "Performance", "Accessibility"]
+      title: "System Design Primer",
+      provider: "Open source, GitHub",
+      year: "Completed",
+      description: "How large systems are designed: load balancing, caching, database scaling and service boundaries.",
+      skills: ["Scalability", "Caching", "Load Balancing", "System Architecture"],
+      credentialUrl: "https://github.com/donnemartin/system-design-primer"
+    }
+  ],
+  learning: [
+    {
+      title: "Agentic AI",
+      provider: "DeepLearning.AI, Andrew Ng",
+      year: "AI workflows",
+      description: "Building systems that act through multi-step workflows: breaking down tasks, choosing how much autonomy to give, and evaluating the results.",
+      skills: ["AI Agents", "Task Decomposition", "Evaluation"],
+      credentialUrl: "https://www.deeplearning.ai/courses/agentic-ai"
     },
     {
-      title: "JavaScript Algorithms Bootcamp",
-      provider: "Udemy",
-      year: "2022",
-      description: "Intensive bootcamp focusing on algorithmic thinking, data structure implementation, and coding interview preparation.",
-      skills: ["Algorithms", "Data Structures", "Problem Solving", "Big O Notation"]
+      title: "Retrieval Augmented Generation (RAG)",
+      provider: "DeepLearning.AI, Zain Hasan",
+      year: "RAG",
+      description: "Designing, building and evaluating production-ready RAG systems in Python.",
+      skills: ["Python", "RAG", "Retrieval", "Evaluation"],
+      credentialUrl: "https://www.deeplearning.ai/courses/retrieval-augmented-generation"
+    },
+    {
+      title: "Introduction to LangGraph",
+      provider: "LangChain Academy",
+      year: "Python agents",
+      description: "Agent workflows in Python as graphs, with state, memory and a human in the loop.",
+      skills: ["Python", "LangGraph", "Memory", "Human in the Loop"],
+      credentialUrl: "https://academy.langchain.com/courses/intro-to-langgraph"
+    },
+    {
+      title: "Introduction to Model Context Protocol",
+      provider: "Anthropic Academy",
+      year: "MCP",
+      description: "Building MCP servers and clients in Python, so AI models can use real tools and data.",
+      skills: ["Python", "MCP", "Tools", "Resources", "Prompts"],
+      credentialUrl: "https://anthropic.skilljar.com/introduction-to-model-context-protocol"
+    },
+    {
+      title: "Claude Code in Action",
+      provider: "Anthropic Academy",
+      year: "AI coding",
+      description: "Using a coding agent on real development work.",
+      skills: ["Claude Code", "AI-Assisted Development"],
+      credentialUrl: "https://anthropic.skilljar.com/claude-code-in-action"
+    },
+    {
+      title: "FastAPI User Guide",
+      provider: "Official documentation",
+      year: "Python APIs",
+      description: "The official guide to building typed, tested Python APIs, the layer that sits behind most AI features.",
+      skills: ["Python", "FastAPI", "REST APIs"],
+      credentialUrl: "https://fastapi.tiangolo.com/tutorial/"
     }
   ]
 };

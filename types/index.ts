@@ -61,4 +61,5 @@ export interface ProfessionalCertification {
 export interface Education {
   academic: AcademicEducation[];
   professional: ProfessionalCertification[];
+  learning: ProfessionalCertification[];
 }
