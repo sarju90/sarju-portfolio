@@ -55,7 +55,7 @@ export default function About() {
   const facts = [
     { value: personalInfo.experience.replace(" years", ""), label: "years building for the web" },
     { value: education.academic[0].cgpi!, label: "CGPI, B.Tech in Information Technology" },
-    { value: "MERN", label: "full-stack, with React and Next.js up front" },
+    { value: "AI", label: "agents and LLM features, built into web, mobile and Python products" },
   ];
 
   return (

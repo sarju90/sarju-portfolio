@@ -34,7 +34,7 @@ type Developer = {
   location: "${personalInfo.location}";
   experience: "${personalInfo.experience}";
   stack: ["React.js", "Next.js",
-    "TypeScript", "Node.js", "MongoDB"];
+    "React Native", "Python", "LLMs"];
 };
 
 `;

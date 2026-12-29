@@ -9,13 +9,16 @@ import type { Project } from "@/types";
 import { ProjectScene } from "./scenes";
 
 const GROUNDS = [
+  "bg-leaf text-bark",
+  "bg-white text-bark",
   "bg-petal text-bark",
+  "bg-sky text-bark",
   "bg-white text-bark",
   "bg-cobalt text-white",
   "bg-leaf text-bark",
-  "bg-sky text-bark",
+  "bg-petal text-bark",
   "bg-ember text-bark",
-  "bg-white text-bark",
+  "bg-sky text-bark",
   "bg-cobalt text-white",
 ];
 
@@ -147,7 +150,7 @@ export default function Projects() {
             <li className="flex flex-col justify-center min-[900px]:w-[min(52vw,720px)] min-[900px]:pr-16">
               <h2 className="display text-[clamp(3rem,7.6vw,7.5rem)]">Things I&apos;ve shipped</h2>
               <p className="mt-6 max-w-[42ch] text-lg md:text-xl">
-                From AI-driven planning to full-stack commerce. Open any project to see what it does and what went into it.
+                From AI agents and voice assistants to full-stack commerce. Open any project to see what it does and what went into it.
               </p>
             </li>
             {projects.map((p, i) => (

@@ -6,13 +6,12 @@ import type { Body, Engine } from "matter-js";
 import { skills } from "@/data/portfolio-data";
 
 const LOOK: Record<string, string> = {
-  "Core Tech": "bg-cobalt text-white",
-  "UI Frameworks": "bg-leaf text-bark",
+  "AI Engineering": "bg-cobalt text-white",
+  Frontend: "bg-leaf text-bark",
+  Mobile: "bg-petal text-bark",
   Backend: "bg-bark text-white",
-  "Dev Tools": "bg-white text-bark",
-  "State Management": "bg-petal text-bark",
-  Testing: "bg-sky text-bark",
-  Mobile: "bg-[#7a1f12] text-white",
+  Data: "bg-sky text-bark",
+  "Quality and Delivery": "bg-white text-bark",
 };
 const categories = Object.keys(LOOK);
 
@@ -212,7 +211,7 @@ export default function Skills() {
       <ul
         ref={box}
         aria-label="Skills"
-        className="gutter relative mt-8 flex min-h-[620px] flex-wrap content-start gap-2 pb-28 md:min-h-[560px] md:gap-3 md:pb-10"
+        className="gutter relative mt-8 flex min-h-[620px] flex-wrap content-start gap-2 pb-28 md:min-h-[640px] md:gap-3 md:pb-10"
       >
         {skills.map((s, i) => (
           <li

@@ -3,7 +3,7 @@ import { Skill, Project, Experience } from '@/types';
 
 export const personalInfo = {
   name: "Sarju Dharsandiya",
-  title: "Software Development Engineer",
+  title: "AI-First Software Engineer",
   tagline: "Transforming ideas into seamless digital experiences.",
   email: "dharsandiyasarju.it@gmail.com",
   phone: "+91 9016161800",
@@ -22,35 +22,78 @@ Outside of coding, I enjoy exploring new technologies, contributing to open-sour
 };
 
 export const skills: Skill[] = [
-  { name: "React.js", category: "Core Tech" },
-  { name: "Next.js", category: "Core Tech" },
-  { name: "TypeScript", category: "Core Tech" },
-  { name: "JavaScript", category: "Core Tech" },
-  { name: "HTML5", category: "Core Tech" },
-  { name: "CSS3", category: "Core Tech" },
-  { name: "SCSS", category: "Core Tech" },
-  { name: "Tailwind CSS", category: "UI Frameworks" },
-  { name: "Material UI", category: "UI Frameworks" },
-  { name: "Reactstrap", category: "UI Frameworks" },
-  { name: "Styled Components", category: "UI Frameworks" },
+  { name: "AI Agents", category: "AI Engineering" },
+  { name: "LLM Integration", category: "AI Engineering" },
+  { name: "RAG", category: "AI Engineering" },
+  { name: "LangGraph", category: "AI Engineering" },
+  { name: "Prompt Engineering", category: "AI Engineering" },
+  { name: "Claude API", category: "AI Engineering" },
+  { name: "OpenAI API", category: "AI Engineering" },
+  { name: "Gemini API", category: "AI Engineering" },
+  { name: "Claude Code", category: "AI Engineering" },
+  { name: "React.js", category: "Frontend" },
+  { name: "Next.js", category: "Frontend" },
+  { name: "TypeScript", category: "Frontend" },
+  { name: "JavaScript", category: "Frontend" },
+  { name: "Tailwind CSS", category: "Frontend" },
+  { name: "Material UI", category: "Frontend" },
+  { name: "Redux Toolkit", category: "Frontend" },
+  { name: "TanStack Query", category: "Frontend" },
+  { name: "React Native", category: "Mobile" },
+  { name: "iOS", category: "Mobile" },
+  { name: "Android", category: "Mobile" },
+  { name: "Python", category: "Backend" },
+  { name: "Django", category: "Backend" },
+  { name: "FastAPI", category: "Backend" },
   { name: "Node.js", category: "Backend" },
   { name: "Express.js", category: "Backend" },
-  { name: "MongoDB", category: "Backend" },
-  { name: "MySQL", category: "Backend" },
-  { name: "Git", category: "Dev Tools" },
-  { name: "GitHub", category: "Dev Tools" },
-  { name: "Bitbucket", category: "Dev Tools" },
-  { name: "Postman", category: "Dev Tools" },
-  { name: "Insomnia", category: "Dev Tools" },
-  { name: "VS Code", category: "Dev Tools" },
-  { name: "Redux Toolkit", category: "State Management" },
-  { name: "Context API", category: "State Management" },
-  { name: "Cypress", category: "Testing" },
-  { name: "React Native", category: "Mobile" },
+  { name: "WebSockets", category: "Backend" },
+  { name: "PostgreSQL", category: "Data" },
+  { name: "MongoDB", category: "Data" },
+  { name: "MySQL", category: "Data" },
+  { name: "Redis", category: "Data" },
+  { name: "Cypress", category: "Quality and Delivery" },
+  { name: "Jest", category: "Quality and Delivery" },
+  { name: "Docker", category: "Quality and Delivery" },
+  { name: "Git", category: "Quality and Delivery" },
 ];
 
 // Client work is described by what it does. Never name the client, here or in comments.
 export const projects: Project[] = [
+  {
+    title: "Multi-Agent AI Platform for the Music Industry",
+    description: "One workspace for running a music business, with an AI assistant that takes action across tours, royalties, travel and merchandise.",
+    techStack: ["React Native", "Next.js", "Python", "Django", "LangGraph", "PostgreSQL", "WebSockets", "TypeScript"],
+    category: "AI Agents",
+    longDescription: "A large operations platform for labels, managers and artists, on web, desktop, iOS and Android. At its centre is a conversational assistant: it works out what the user wants, checks what they are allowed to do, plans the steps and hands the job to a specialist agent. Answers stream back as interactive cards, so people can review and approve work without leaving the chat. I work across the stack, from the native mobile app and web interface to the Python services behind the agents.",
+    features: [
+      "Specialist AI agents coordinated through a LangGraph pipeline",
+      "Retrieval over company knowledge (RAG) with vector search",
+      "Agent results shown as interactive cards, with confirmation before sensitive steps",
+      "Role and organization level access control on everything the AI can read or do",
+      "Fully native React Native app with real-time chat, voice notes and passkey sign-in",
+      "AI-assisted merchandise design, from chat prompt to print-ready product",
+      "End-to-end payload encryption shared by the Python services"
+    ],
+    isNDA: true
+  },
+  {
+    title: "AI Farming Assistant",
+    description: "Plans a small farmer's whole season on their own land, then changes the plan when the weather does. Works by voice in three languages.",
+    techStack: ["React Native", "Next.js", "FastAPI", "Python", "PostGIS", "Claude API", "OpenAI API", "Gemini API"],
+    category: "AI and Agriculture",
+    longDescription: "A field app for farmers with a basic phone and little time to read, built with a team at a company hackathon. They mark their land, choose a crop and get one clear job for today, with the reason behind it. Ask a question by voice and the answer is read aloud in English, Hindi or Gujarati. The key design decision is about trust: AI explains and understands, but every dose, limit and price comes from an approved rule with its source, never from the model.",
+    features: [
+      "Voice questions with spoken answers in English, Hindi and Gujarati",
+      "Leaf photo checks where AI looks at every image twice",
+      "Season plans that adapt to rain, heat and wind forecasts",
+      "Field edges found with one tap, and the farm shown in 3D",
+      "Satellite greenness tracking for each plot",
+      "Live market prices with profit and loss estimates",
+      "Rules engine that keeps AI from inventing numbers"
+    ],
+    isNDA: false
+  },
   {
     title: "AI-Driven Resource Management Platform",
     description: "Forecasts resource demand and recommends who should work on what, so teams can plan ahead instead of reacting.",
@@ -67,6 +110,23 @@ export const projects: Project[] = [
       "End-to-end test coverage with Cypress"
     ],
     isNDA: true
+  },
+  {
+    title: "AI Resume Analyzer and Builder",
+    description: "Scores a resume the way hiring software reads it, then uses AI to explain exactly what to improve.",
+    techStack: ["Next.js", "TypeScript", "Node.js", "Express.js", "MongoDB", "Gemini API", "Capacitor"],
+    category: "AI and Careers",
+    longDescription: "A full-stack product I built on my own for job seekers. Upload a PDF or Word resume and the AI returns a compatibility score with specific, prioritized improvements. From there, users edit in a resume builder, choose a template and export the result. It includes accounts, payments and mobile builds from the same codebase.",
+    features: [
+      "AI scoring against applicant tracking system criteria",
+      "Specific suggestions instead of generic tips",
+      "Text extraction from PDF and Word files",
+      "Resume builder with templates and PDF export",
+      "Email and Google sign-in",
+      "Integrated online payments",
+      "iOS and Android builds through Capacitor"
+    ],
+    isNDA: false
   },
   {
     title: "Asset & Work Order Management Platform",
@@ -187,8 +247,8 @@ export const experiences: Experience[] = [
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "Aug 2025 – Present",
-    description: "Currently working as a Software Development Engineer, building scalable and optimized web applications. Leading development of responsive web applications using React.js and Next.js. Collaborate with designers and backend teams to deliver clean, accessible, and responsive UIs.",
-    skills: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "MongoDB"],
+    description: "Building AI-powered products across web, mobile and backend. I develop web applications with React.js and Next.js, a fully native React Native app for iOS and Android, and Python services behind AI agents. I work closely with designers and backend teams to ship clean, accessible interfaces.",
+    skills: ["React.js", "Next.js", "TypeScript", "React Native", "Python", "Django", "AI Agents", "LLM Integration"],
     type: "work"
   },
   {

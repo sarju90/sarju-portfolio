@@ -17,6 +17,81 @@ function Scene({ children }: { children: ReactNode }) {
   );
 }
 
+/** One request, handed out to specialist agents. */
+function Agents() {
+  const agents = [
+    [376, 82, LEAF], [384, 200, PINK], [376, 318, SKY],
+  ] as const;
+  return (
+    <Scene>
+      <rect width="520" height="400" fill={BLUE} />
+      {agents.map(([x, y], i) => (
+        <path key={i} className="flow" d={`M200 200C300 200 270 ${y} ${x} ${y}`} fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeDasharray="2 16" />
+      ))}
+      <rect x="98" y="118" width="160" height="164" rx="30" fill="#fff" />
+      <path d="M128 274v44l46-40z" fill="#fff" />
+      {[34, 70, 104, 58, 88, 40].map((h, i) => (
+        <rect key={i} className="pulse" style={{ animationDelay: `${-i * 0.35}s` }} x={118 + i * 21} y={200 - h / 2} width="12" height={h} rx="6" fill={INK} />
+      ))}
+      {agents.map(([x, y, fill], i) => (
+        <g key={fill} className="bob" style={{ animationDelay: `${-i * 1.3}s` }}>
+          <circle cx={x} cy={y} r="42" fill={fill} />
+          <circle cx={x - 15} cy={y - 4} r="7" fill={INK} />
+          <circle cx={x + 15} cy={y - 4} r="7" fill={INK} />
+          <path d={`M${x - 13} ${y + 15}q13 11 26 0`} fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+        </g>
+      ))}
+    </Scene>
+  );
+}
+
+/** Rain arrives over the field, and the crop carries on. */
+function Farm() {
+  return (
+    <Scene>
+      <rect width="520" height="400" fill={SKY} />
+      <circle cx="366" cy="104" r="50" fill={RED} />
+      <path d="M0 236q130-52 270-14t250-10v188H0z" fill={LEAF} />
+      <path d="M0 300q150-40 270-20t250-6v126H0z" fill="#8a4a2f" />
+      <path d="M0 340q150-34 270-18t250-6M0 380q150-30 270-16t250-6" fill="none" stroke={INK} strokeWidth="6" />
+      {[70, 160, 250, 340, 430].map((x, i) => (
+        <g key={x} className="sway" style={{ animationDelay: `${-i * 0.7}s`, transformOrigin: "50% 100%" }}>
+          <path d={`M${x} 312v-74`} stroke={INK} strokeWidth="7" strokeLinecap="round" />
+          <path d={`M${x} 276c-34 0-40-20-40-34 26 0 40 12 40 34zM${x} 258c34 0 40-20 40-34-26 0-40 12-40 34z`} fill="#5d8f1e" />
+        </g>
+      ))}
+      <g className="bob">
+        <path d="M96 138a34 34 0 0 1 8-66 48 48 0 0 1 90-6 38 38 0 0 1 12 72z" fill="#fff" />
+        <path d="M112 156l-8 26M150 156l-8 26M188 156l-8 26" stroke={BLUE} strokeWidth="8" strokeLinecap="round" />
+      </g>
+    </Scene>
+  );
+}
+
+/** A resume being read and marked. */
+function Resume() {
+  return (
+    <Scene>
+      <rect width="520" height="400" fill={RED} />
+      <g transform="rotate(-5 220 220)">
+        <rect x="110" y="46" width="230" height="330" rx="16" fill="#fff" />
+        <circle cx="156" cy="96" r="24" fill={BLUE} />
+        <path d="M196 86h96M196 108h60" stroke={INK} strokeWidth="9" strokeLinecap="round" />
+        {[156, 190, 224, 258, 292, 326].map((y, i) => (
+          <path key={y} d={`M136 ${y}h${[176, 140, 160, 110, 172, 128][i]}`} stroke={i % 3 ? "#dcd6d3" : INK} strokeWidth="9" strokeLinecap="round" />
+        ))}
+        <rect className="grow" x="130" y="212" width="172" height="24" rx="8" fill={LEAF} />
+      </g>
+      <g transform="translate(-22 0)"><g className="bob">
+        <circle cx="374" cy="268" r="72" fill={INK} />
+        <circle cx="374" cy="268" r="52" fill="none" stroke="#fff" strokeOpacity=".25" strokeWidth="13" />
+        <path d="M374 216a52 52 0 1 1-49 35" fill="none" stroke={LEAF} strokeWidth="13" strokeLinecap="round" />
+        <path d="m352 268 16 17 30-34" fill="none" stroke="#fff" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+      </g></g>
+    </Scene>
+  );
+}
+
 /** Work orders moving across a board, from one location to the next. */
 function WorkOrders() {
   return (
@@ -143,6 +218,9 @@ function Specs() {
 }
 
 const SCENES: Record<string, () => ReactNode> = {
+  "AI Agents": Agents,
+  "AI and Agriculture": Farm,
+  "AI and Careers": Resume,
   "SaaS Platform": WorkOrders,
   "E-commerce": Pricing,
   Hospitality: Marina,
