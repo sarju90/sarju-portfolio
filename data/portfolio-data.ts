@@ -263,25 +263,34 @@ export const experiences: Experience[] = [
     location: "Gandhinagar, Gujarat",
     duration: "July 2025 – Present",
     description: "I lead a team of 4 to 5 engineers building AI-powered products across web and mobile. I work directly with clients to understand the business need, shape the scope and explain trade-offs in plain language, then plan the work, review code and keep releases moving. I stay hands-on too, with React.js, Next.js, a native React Native app and the Python services behind AI agents.",
-    skills: ["Team Leadership", "Client Communication", "Product Thinking", "React.js", "Next.js", "TypeScript", "React Native", "Python", "Multi-Agent Systems", "RAG"],
+    skills: ["Multi-Agent Systems", "LangGraph", "MCP", "RAG", "Vector Search", "Tool Calling", "Context Engineering", "LLM Evaluation", "AI Guardrails", "Human-in-the-Loop AI", "Voice AI", "Multimodal AI", "Agentic Coding", "React.js", "Next.js", "TypeScript", "React Native", "iOS", "Android", "Python", "Django", "FastAPI", "WebSockets", "PostgreSQL", "Redis", "Jest", "Docker", "CI/CD", "AI Monitoring", "Team Leadership", "Client Communication", "Product Thinking", "Requirements to Roadmap", "Technical Planning", "Code Review", "Mentoring"],
     type: "work"
   },
   {
     title: "Software Development Engineer",
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
-    duration: "July 2023 – June 2025",
-    description: "Built client-facing SaaS and e-commerce products with React.js and Next.js. Delivered role-based interfaces, API integrations, analytics dashboards and right-to-left language support, and took features from design through to release.",
-    skills: ["React.js", "Next.js", "TypeScript", "HTML5", "CSS3", "JavaScript (ES6+)", "Git"],
+    duration: "July 2024 – June 2025",
+    description: "Improved application performance on a team operations platform, and delivered role-based interfaces, analytics dashboards and right-to-left language support. Took features from requirements through to release.",
+    skills: ["React.js", "Next.js", "TypeScript", "Redux Toolkit", "TanStack Query", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "MySQL", "Cypress", "Git", "Client Communication"],
     type: "work"
   },
   {
-    title: "Software Development Engineer Intern",
+    title: "Junior Web Developer",
+    company: "Zignuts Technolab",
+    location: "Gandhinagar, Gujarat",
+    duration: "July 2023 – June 2024",
+    description: "Built client-facing SaaS and e-commerce products with React.js and Next.js, connected them to third-party APIs, and took features from design through to release.",
+    skills: ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "Material UI", "Redux Toolkit", "Node.js", "Express.js", "MongoDB", "REST APIs", "Git"],
+    type: "work"
+  },
+  {
+    title: "Web Developer Intern",
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "Jan 2023 – June 2023",
-    description: "Built responsive interfaces and connected them to APIs with React.js on live client projects, and earned a full-time engineering role.",
-    skills: ["HTML5", "CSS3", "JavaScript (ES6+)", "React.js", "Git"],
+    description: "Built responsive interfaces and connected them to APIs with React.js on live client projects, and earned a full-time role.",
+    skills: ["React.js", "JavaScript", "HTML5", "CSS3", "REST APIs", "Git"],
     type: "work"
   },
   {

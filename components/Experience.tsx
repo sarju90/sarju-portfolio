@@ -20,7 +20,7 @@ function Role({ role, index }: { role: (typeof roles)[number]; index: number }) 
       <motion.h3
         style={{ fontStretch }}
         className={`font-display leading-[0.95] font-[850] tracking-tight ${
-          ["text-[clamp(2.2rem,5vw,4.5rem)]", "text-[clamp(2.3rem,6vw,5.6rem)]", "text-[clamp(2rem,7vw,7rem)] text-cobalt"][index]
+          ["text-[clamp(2.1rem,4.4vw,4rem)]", "text-[clamp(2.2rem,5vw,4.6rem)]", "text-[clamp(2.1rem,6vw,5.6rem)]", "text-[clamp(2rem,7vw,7rem)] text-cobalt"][index]
         }`}
       >
         {role.title}
@@ -48,7 +48,7 @@ export default function Experience() {
     <section id="experience" className="gutter bg-white py-24 md:py-36">
       <div className="mx-auto max-w-[1320px]">
         <h2 className="mb-14 max-w-[24ch] text-[clamp(1.75rem,3.6vw,3.25rem)] leading-tight font-medium tracking-tight md:mb-20">
-          One company, three titles. The job kept getting bigger, so the type does too.
+          One company, four titles. The job kept getting bigger, so the type does too.
         </h2>
         <ol>
           {roles.map((r, i) => (
