@@ -260,16 +260,16 @@ export const experiences: Experience[] = [
     title: "Software Development Engineer 2",
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
-    duration: "Aug 2025 – Present",
+    duration: "July 2025 – Present",
     description: "I lead a team of 4 to 5 engineers building AI-powered products across web and mobile. I work directly with clients to understand the business need, shape the scope and explain trade-offs in plain language, then plan the work, review code and keep releases moving. I stay hands-on too, with React.js, Next.js, a native React Native app and the Python services behind AI agents.",
     skills: ["Team Leadership", "Client Communication", "Product Thinking", "React.js", "Next.js", "TypeScript", "React Native", "Python", "Multi-Agent Systems", "RAG"],
     type: "work"
   },
   {
-    title: "Jr. Software Development Engineer",
+    title: "Software Development Engineer",
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
-    duration: "Aug 2023 – June 2025",
+    duration: "July 2023 – June 2025",
     description: "Built client-facing SaaS and e-commerce products with React.js and Next.js. Delivered role-based interfaces, API integrations, analytics dashboards and right-to-left language support, and took features from design through to release.",
     skills: ["React.js", "Next.js", "TypeScript", "HTML5", "CSS3", "JavaScript (ES6+)", "Git"],
     type: "work"
