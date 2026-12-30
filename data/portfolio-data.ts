@@ -271,8 +271,8 @@ export const experiences: Experience[] = [
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "July 2024 – June 2025",
-    description: "Improved application performance on a team operations platform, and delivered role-based interfaces, analytics dashboards and right-to-left language support. Took features from requirements through to release.",
-    skills: ["React.js", "Next.js", "TypeScript", "Redux Toolkit", "TanStack Query", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "MySQL", "Cypress", "Git", "Client Communication"],
+    description: "I worked directly with 2 clients to gather requirements and plan releases. I built 70+ reusable components for a work order platform with 15+ modules, connected 9 API services, and improved performance by 30% on a team operations platform.",
+    skills: ["React.js", "Next.js", "TypeScript", "Redux Toolkit", "TanStack Query", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "MySQL", "Firebase", "Storybook", "Cypress", "Git", "Client Communication", "Requirements to Roadmap"],
     type: "work"
   },
   {
@@ -280,7 +280,7 @@ export const experiences: Experience[] = [
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "July 2023 – June 2024",
-    description: "Built client-facing SaaS and e-commerce products with React.js and Next.js, connected them to third-party APIs, and took features from design through to release.",
+    description: "I built one online store for 2 customer types, trade and retail, each with their own prices. I connected the third-party APIs that keep stock and prices up to date, and delivered custom Excel reports and order summaries.",
     skills: ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "Material UI", "Redux Toolkit", "Node.js", "Express.js", "MongoDB", "REST APIs", "Git"],
     type: "work"
   },
@@ -289,7 +289,7 @@ export const experiences: Experience[] = [
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "Jan 2023 – June 2023",
-    description: "Built responsive interfaces and connected them to APIs with React.js on live client projects, and earned a full-time role.",
+    description: "I built responsive React.js screens for live client projects, connected them to REST APIs, and earned a full-time role after 6 months.",
     skills: ["React.js", "JavaScript", "HTML5", "CSS3", "REST APIs", "Git"],
     type: "work"
   },
