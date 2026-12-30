@@ -11,7 +11,7 @@ export const personalInfo = {
   github: "https://github.com/sarju90",
   linkedin: "https://linkedin.com/in/sarju-dharsandiya",
   whatsapp: "https://wa.me/919016161800",
-  cv: "https://drive.google.com/file/d/11oVhLMdb-Ypsd1RT6Q_4hjtco_auO0hv/view?usp=sharing",
+  cv: "https://drive.google.com/file/d/1ZIDSeBwQOrFqXdYuAzeghhs1-WodJHhU/view?usp=sharing",
   experience: "4+ years",
   education: "B.Tech in Information & Technology",
   bio: `I'm Sarju, an AI-powered software development engineer (SDE 2) who builds full-stack products end to end: the agents, the services behind them, and the web and mobile apps people actually touch.
@@ -271,7 +271,7 @@ export const experiences: Experience[] = [
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "July 2024 – June 2025",
-    description: "I worked directly with 2 clients to gather requirements, agree the scope and plan releases. I built 70+ reusable components for a work order platform with 15+ modules, documented in Storybook, and connected 9 API services behind its work order forms, drag-and-drop board and live notifications. I also made a team operations platform faster and smoother with TanStack Query and Redux Toolkit.",
+    description: "I worked directly with 2 clients to gather requirements, agree the scope and plan releases. I created 70+ reusable components in Storybook, used across 15+ modules of a work order platform, and connected 9 API services behind its forms, drag-and-drop board and live notifications. I also built role-based dashboards and Cypress end-to-end tests for a resource planning platform.",
     skills: ["React.js", "Next.js", "TypeScript", "Redux Toolkit", "TanStack Query", "MySQL", "Firebase", "Storybook", "Cypress", "Client Communication", "Requirements Gathering"],
     type: "work"
   },
