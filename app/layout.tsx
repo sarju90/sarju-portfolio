@@ -23,7 +23,7 @@ export const viewport: Viewport = {
   themeColor: "#d3e24b",
 };
 
-const description = `${personalInfo.name} is a senior AI-powered software development engineer in India, building AI agents, web apps and React Native apps. ${personalInfo.experience} of experience.`;
+const description = `${personalInfo.name} is an AI-powered software development engineer (SDE 2) in India, building AI agents, web apps and React Native apps. ${personalInfo.experience} of experience.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sarju-portfolio.vercel.app"),
@@ -45,11 +45,11 @@ export const metadata: Metadata = {
     "Sarju Engineer",
     "Sarju Web Developer",
     "Zignuts Technolab",
-    "Senior Software Development Engineer",
-    "Senior AI Software Engineer",
+    "Software Development Engineer 2",
+    "AI Software Engineer",
     "AI Engineer",
-    "Senior Full-Stack Engineer",
-    "Senior Software Engineer",
+    "Full-Stack Engineer",
+    "Software Engineer",
     "AI-First Software Engineer",
     "React Native Developer",
     "Python Developer",

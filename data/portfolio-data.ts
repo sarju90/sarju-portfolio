@@ -3,7 +3,7 @@ import { Skill, Project, Experience } from '@/types';
 
 export const personalInfo = {
   name: "Sarju Dharsandiya",
-  title: "Senior AI-Powered Software Development Engineer",
+  title: "AI-Powered Software Development Engineer 2",
   tagline: "I build AI products people can trust, from agent to interface.",
   email: "sarju.dharsandiya13@gmail.com",
   phone: "+91 9016161800",
@@ -11,10 +11,10 @@ export const personalInfo = {
   github: "https://github.com/sarju90",
   linkedin: "https://linkedin.com/in/sarju-dharsandiya",
   whatsapp: "https://wa.me/919016161800",
-  cv: "https://drive.google.com/file/d/1xs7PkTSuvoXJZ2FBti1TiMS97cmcy28S/view?usp=sharing",
+  cv: "https://drive.google.com/file/d/11oVhLMdb-Ypsd1RT6Q_4hjtco_auO0hv/view?usp=sharing",
   experience: "4+ years",
   education: "B.Tech in Information & Technology",
-  bio: `I'm Sarju, a senior AI-powered software development engineer who builds full-stack products end to end: the agents, the services behind them, and the web and mobile apps people actually touch.
+  bio: `I'm Sarju, an AI-powered software development engineer (SDE 2) who builds full-stack products end to end: the agents, the services behind them, and the web and mobile apps people actually touch.
 
 I started as an intern in 2023 and now lead a team of 4 to 5 engineers across React, Next.js, React Native and Python. I work directly with clients: I listen for the problem behind the request, agree on what matters most, and turn it into a plan the team can ship.
 
@@ -263,7 +263,7 @@ export const experiences: Experience[] = [
     location: "Gandhinagar, Gujarat",
     duration: "July 2025 – Present",
     description: "I lead a team of 4 to 5 engineers building AI-powered products across web and mobile. I work directly with clients to understand the business need, shape the scope and explain trade-offs in plain language, then plan the work, review code and keep releases moving. I stay hands-on too, with React.js, Next.js, a native React Native app and the Python services behind AI agents.",
-    skills: ["Multi-Agent Systems", "LangGraph", "MCP", "RAG", "Vector Search", "Tool Calling", "Context Engineering", "LLM Evaluation", "AI Guardrails", "Human-in-the-Loop AI", "Voice AI", "Multimodal AI", "Agentic Coding", "React.js", "Next.js", "TypeScript", "React Native", "iOS", "Android", "Python", "Django", "FastAPI", "WebSockets", "PostgreSQL", "Redis", "Jest", "Docker", "CI/CD", "AI Monitoring", "Team Leadership", "Client Communication", "Product Thinking", "Requirements to Roadmap", "Technical Planning", "Code Review", "Mentoring"],
+    skills: ["Multi-Agent Systems", "LangGraph", "MCP", "RAG", "Vector Search", "Tool Calling", "Context Engineering", "LLM Evaluation", "AI Guardrails", "Human-in-the-Loop AI", "Voice AI", "Multimodal AI", "Agentic Coding", "Python", "Django", "FastAPI", "Next.js", "TypeScript", "React Native", "iOS", "Android", "WebSockets", "PostgreSQL", "Redis", "Jest", "Docker", "CI/CD", "AI Monitoring", "Team Leadership", "Mentoring", "Code Review", "Technical Planning", "Decision Making", "Product Thinking"],
     type: "work"
   },
   {
@@ -271,8 +271,8 @@ export const experiences: Experience[] = [
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "July 2024 – June 2025",
-    description: "I worked directly with 2 clients to gather requirements and plan releases. I built 70+ reusable components for a work order platform with 15+ modules, connected 9 API services, and improved performance by 30% on a team operations platform.",
-    skills: ["React.js", "Next.js", "TypeScript", "Redux Toolkit", "TanStack Query", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "MySQL", "Firebase", "Storybook", "Cypress", "Git", "Client Communication", "Requirements to Roadmap"],
+    description: "I worked directly with 2 clients to gather requirements and plan releases. I built 70+ reusable components for a work order platform with 15+ modules, connected 9 API services, and made a team operations platform faster with TanStack Query and Redux Toolkit.",
+    skills: ["React.js", "Next.js", "TypeScript", "Redux Toolkit", "TanStack Query", "MySQL", "Firebase", "Storybook", "Cypress", "Client Communication", "Requirements Gathering"],
     type: "work"
   },
   {
@@ -281,7 +281,7 @@ export const experiences: Experience[] = [
     location: "Gandhinagar, Gujarat",
     duration: "July 2023 – June 2024",
     description: "I built one online store for 2 customer types, trade and retail, each with their own prices. I connected the third-party APIs that keep stock and prices up to date, and delivered custom Excel reports and order summaries.",
-    skills: ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "Material UI", "Redux Toolkit", "Node.js", "Express.js", "MongoDB", "REST APIs", "Git"],
+    skills: ["React.js", "JavaScript", "Tailwind CSS", "Material UI", "Node.js", "Express.js", "MongoDB", "REST APIs"],
     type: "work"
   },
   {
@@ -290,7 +290,7 @@ export const experiences: Experience[] = [
     location: "Gandhinagar, Gujarat",
     duration: "Jan 2023 – June 2023",
     description: "I built responsive React.js screens for live client projects, connected them to REST APIs, and earned a full-time role after 6 months.",
-    skills: ["React.js", "JavaScript", "HTML5", "CSS3", "REST APIs", "Git"],
+    skills: ["React.js", "HTML5", "CSS3", "Git"],
     type: "work"
   },
   {
@@ -474,9 +474,9 @@ export const offers = [
   {
     who: "For companies",
     title: "Add me to the team",
-    text: "You need a senior engineer who can own a product area, lead people and still write the code.",
+    text: "You need an engineer who can own a product area, lead people and still write the code.",
     points: [
-      "Senior AI and full-stack engineering roles",
+      "AI and full-stack engineering roles",
       "Experience leading a team of 4 to 5 engineers",
       "Comfortable with clients, designers and product owners",
     ],
