@@ -24,6 +24,7 @@ I think about the product before the code: who it helps, what it changes for the
 export const skills: Skill[] = [
   { name: "Multi-Agent Systems", category: "AI Engineering" },
   { name: "LangGraph", category: "AI Engineering" },
+  { name: "MCP", category: "AI Engineering" },
   { name: "RAG", category: "AI Engineering" },
   { name: "Vector Search", category: "AI Engineering" },
   { name: "Tool Calling", category: "AI Engineering" },
@@ -75,12 +76,12 @@ export const projects: Project[] = [
   {
     title: "Multi-Agent AI Platform for the Music Industry",
     description: "One workspace for running a music business, with an AI assistant that takes action across tours, royalties, travel and merchandise.",
-    techStack: ["React Native", "Next.js", "Python", "Django", "LangGraph", "PostgreSQL", "WebSockets", "TypeScript"],
+    techStack: ["React Native", "Next.js", "Python", "Django", "LangGraph", "MCP", "PostgreSQL", "WebSockets", "TypeScript"],
     category: "AI Agents",
     longDescription: "A large operations platform for labels, managers and artists, on web, desktop, iOS and Android. At its centre is a conversational assistant: it works out what the user wants, checks what they are allowed to do, plans the steps and hands the job to a specialist agent. Answers stream back as interactive cards, so people can review and approve work without leaving the chat. I work across the stack, from the native mobile app and web interface to the Python services behind the agents.",
     features: [
       { icon: "bot", title: "Nine AI specialists", text: "One assistant hands each job to the right agent through a LangGraph pipeline." },
-      { icon: "plug", title: "Connected to daily tools", text: "Gmail, Slack, Notion, Google Calendar, Drive and Sheets." },
+      { icon: "plug", title: "Connected to daily tools", text: "Gmail, Slack, Notion and Google apps, plus Claude and GPT through MCP." },
       { icon: "search", title: "Answers from company knowledge", text: "Retrieval (RAG) with vector search finds the facts first." },
       { icon: "check", title: "People stay in control", text: "Results arrive as interactive cards, and sensitive steps wait for a yes." },
       { icon: "shield", title: "Access by role", text: "The AI can only read or change what each person is allowed to." },
@@ -100,7 +101,7 @@ export const projects: Project[] = [
     description: "Plans a small farmer's whole season on their own land, then changes the plan when the weather does. Works by voice in three languages.",
     techStack: ["React Native", "Next.js", "FastAPI", "Python", "PostGIS", "Claude API", "OpenAI API", "Gemini API"],
     category: "AI and Agriculture",
-    longDescription: "A field app for farmers with a basic phone and little time to read, built with a team at a company hackathon. They mark their land, choose a crop and get one clear job for today, with the reason behind it. Ask a question by voice and the answer is read aloud in English, Hindi or Gujarati. The key design decision is about trust: AI explains and understands, but every dose, limit and price comes from an approved rule with its source, never from the model.",
+    longDescription: "A field app for farmers with a basic phone and little time to read, built with a team. They mark their land, choose a crop and get one clear job for today, with the reason behind it. Ask a question by voice and the answer is read aloud in English, Hindi or Gujarati. The key design decision is about trust: AI explains and understands, but every dose, limit and price comes from an approved rule with its source, never from the model.",
     features: [
       { icon: "mic", title: "Ask by voice", text: "Farmers speak a question and hear the answer in English, Hindi or Gujarati." },
       { icon: "leaf", title: "Leaf photo checks", text: "AI looks at every image twice." },
