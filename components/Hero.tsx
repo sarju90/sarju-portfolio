@@ -198,11 +198,14 @@ export default function Hero() {
         <div className="hero-layer">
           <div className="flex justify-between gap-6 font-semibold">
             <p>{personalInfo.title}</p>
-            <p className="text-right">{personalInfo.location}</p>
+            <p className="text-right max-sm:hidden">{personalInfo.location}</p>
           </div>
           <Name as="h1" />
           <div className="flex flex-wrap items-end justify-between gap-5">
-            <p className="max-w-[28ch] text-xl leading-snug font-medium md:text-2xl">{personalInfo.tagline}</p>
+            <div className="flex flex-col gap-2">
+              <p className="font-semibold sm:hidden">{personalInfo.location}</p>
+              <p className="max-w-[28ch] text-xl leading-snug font-medium md:text-2xl">{personalInfo.tagline}</p>
+            </div>
             <div className="flex flex-wrap gap-3">
               <a href="#projects" className="btn bg-bark text-leaf transition-colors hover:bg-cobalt hover:text-white">
                 See my work <ArrowDown size={18} />
@@ -227,7 +230,7 @@ export default function Hero() {
             <div className="hero-layer font-mono">
               <div className="flex justify-between gap-6 text-sm">
                 <p>{"<p>{role}</p>"}</p>
-                <p className="text-right">{"<p>{location}</p>"}</p>
+                <p className="text-right max-sm:hidden">{"<p>{location}</p>"}</p>
               </div>
               <Name as="div" />
               <div className="flex flex-wrap items-end justify-between gap-5 text-sm">
