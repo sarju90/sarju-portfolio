@@ -11,7 +11,7 @@ export const personalInfo = {
   github: "https://github.com/sarju90",
   linkedin: "https://linkedin.com/in/sarju-dharsandiya",
   whatsapp: "https://wa.me/919016161800",
-  cv: "/Sarju_Dharsandiya_CV.pdf",
+  cv: "https://drive.google.com/file/d/1xs7PkTSuvoXJZ2FBti1TiMS97cmcy28S/view?usp=sharing",
   experience: "4+ years",
   education: "B.Tech in Information & Technology",
   bio: `I'm Sarju, a senior AI-powered software development engineer who builds full-stack products end to end: the agents, the services behind them, and the web and mobile apps people actually touch.
