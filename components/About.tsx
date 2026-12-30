@@ -53,7 +53,7 @@ export default function About() {
   const words = lead.split(" ");
 
   return (
-    <section id="about" className="gutter bg-cobalt pt-24 pb-28 text-white md:pt-32 md:pb-40">
+    <section id="about" className="gutter relative z-10 -mt-[28vh] bg-cobalt pt-24 pb-28 text-white md:pt-32 md:pb-40">
       <div className="mx-auto max-w-[1320px]">
         <h2 className="sr-only">About me</h2>
         <p ref={text} className="text-[clamp(1.75rem,4.3vw,4rem)] leading-[1.12] font-medium tracking-tight">

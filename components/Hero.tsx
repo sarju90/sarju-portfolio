@@ -164,7 +164,7 @@ export default function Hero() {
     p.r += (clamp((dx / w + 1) / 2) * 0.7 - 0.35 - p.r) * ease;
 
     // Scrolling walks the visitor through the right-hand lens.
-    const z = reduced ? 0 : clamp(scrollYProgress.get() / 0.85);
+    const z = reduced ? 0 : clamp(scrollYProgress.get() / 0.7);
     const zoom = z * z * (3 - 2 * z);
     const base = Math.min(w * (narrow ? 0.92 : 0.58), 940) / BOX.w;
     const full = Math.hypot(w, h) / 2 / 58;
