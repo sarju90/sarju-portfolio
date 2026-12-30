@@ -72,8 +72,8 @@ export default function About() {
             left={
               <motion.image
                 href={photo.src}
-                x={-118}
-                y={-32}
+                x={-75}
+                y={-14}
                 width={440}
                 height={292}
                 preserveAspectRatio="xMidYMid slice"

@@ -35,7 +35,6 @@ export function Frame({ color = "#2340ff", edge = "#8fa0ff" }: { color?: string;
       <path d={LEFT} stroke={color} strokeWidth="18" />
       <path d={RIGHT} stroke={color} strokeWidth="18" />
       <path d="M58 42c40-16 142-16 186-2M542 42c-40-16-142-16-186-2M270 66c18-10 42-10 60 0" stroke={edge} strokeWidth="4" />
-      <path d="M78 116 116 62M98 128l46-66M368 116l38-54" stroke="#fff" strokeOpacity=".45" strokeWidth="7" />
     </g>
   );
 }
