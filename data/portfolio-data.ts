@@ -271,7 +271,7 @@ export const experiences: Experience[] = [
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "July 2024 – June 2025",
-    description: "I worked directly with 2 clients to gather requirements and plan releases. I built 70+ reusable components for a work order platform with 15+ modules, connected 9 API services, and made a team operations platform faster with TanStack Query and Redux Toolkit.",
+    description: "I worked directly with 2 clients to gather requirements, agree the scope and plan releases. I built 70+ reusable components for a work order platform with 15+ modules, documented in Storybook, and connected 9 API services behind its work order forms, drag-and-drop board and live notifications. I also made a team operations platform faster and smoother with TanStack Query and Redux Toolkit.",
     skills: ["React.js", "Next.js", "TypeScript", "Redux Toolkit", "TanStack Query", "MySQL", "Firebase", "Storybook", "Cypress", "Client Communication", "Requirements Gathering"],
     type: "work"
   },
