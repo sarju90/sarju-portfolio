@@ -11,7 +11,7 @@ export const personalInfo = {
   github: "https://github.com/sarju90",
   linkedin: "https://linkedin.com/in/sarju-dharsandiya",
   whatsapp: "https://wa.me/919016161800",
-  cv: "https://drive.google.com/file/d/1TxzNu3Rwldsd7VO_rvMm2Ajj7vHgEv_l/view?usp=sharing",
+  cv: "/Sarju_Dharsandiya_CV.pdf",
   experience: "4+ years",
   education: "B.Tech in Information & Technology",
   bio: `I'm Sarju, an AI-powered software development engineer (SDE 2) who builds full-stack products end to end: the agents, the services behind them, and the web and mobile apps people actually touch.
@@ -407,6 +407,15 @@ export const mantras = [
   "Solve the problem behind the request.",
   "If I can't explain a line, it doesn't ship.",
   "Sometimes the best feature is the one we leave out.",
+];
+
+// Fixed links, so a shared CV link keeps working after the file is updated.
+export const cvs = [
+  { label: "Main CV", role: "AI-Powered Software Development Engineer 2", href: "/Sarju_Dharsandiya_CV.pdf" },
+  { label: "React Native", role: "Mobile Developer", href: "/cv/Sarju_Dharsandiya_React_Native_Developer_CV.pdf" },
+  { label: "Full Stack", role: "Full Stack Developer", href: "/cv/Sarju_Dharsandiya_Full_Stack_Developer_CV.pdf" },
+  { label: "Frontend", role: "Frontend Developer", href: "/cv/Sarju_Dharsandiya_Frontend_Developer_CV.pdf" },
+  { label: "Backend", role: "Backend Developer", href: "/cv/Sarju_Dharsandiya_Backend_Developer_CV.pdf" },
 ];
 
 export const sections = [

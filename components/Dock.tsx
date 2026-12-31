@@ -1,14 +1,16 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
-import { FileText, Menu, X } from "lucide-react";
-import { personalInfo, sections } from "@/data/portfolio-data";
+import { useEffect, useRef, useState } from "react";
+import { ChevronUp, FileText, Menu, X } from "lucide-react";
+import { cvs, sections } from "@/data/portfolio-data";
 import { Glasses } from "./glasses";
 
 export default function Dock() {
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
+  const [cvOpen, setCvOpen] = useState(false);
+  const nav = useRef<HTMLElement>(null);
 
   useEffect(() => {
     // A section is current while it crosses the middle of the screen.
@@ -24,25 +26,40 @@ export default function Dock() {
   }, []);
 
   useEffect(() => {
-    if (!open) return;
-    const close = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    addEventListener("keydown", close);
-    return () => removeEventListener("keydown", close);
-  }, [open]);
+    if (!open && !cvOpen) return;
+    const shut = () => {
+      setOpen(false);
+      setCvOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && shut();
+    const onDown = (e: PointerEvent) => !nav.current?.contains(e.target as Node) && shut();
+    addEventListener("keydown", onKey);
+    addEventListener("pointerdown", onDown);
+    return () => {
+      removeEventListener("keydown", onKey);
+      removeEventListener("pointerdown", onDown);
+    };
+  }, [open, cvOpen]);
 
   const cv = (
-    <a
-      href={personalInfo.cv}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="flex h-11 items-center gap-2 rounded-full bg-leaf px-5 font-semibold text-bark transition-colors hover:bg-white"
+    <button
+      type="button"
+      aria-expanded={cvOpen}
+      aria-controls="cv-menu"
+      onClick={() => {
+        setCvOpen(!cvOpen);
+        setOpen(false);
+      }}
+      className="flex h-11 cursor-pointer items-center gap-2 rounded-full bg-leaf px-5 font-semibold text-bark transition-colors hover:bg-white"
     >
       <FileText size={17} /> CV
-    </a>
+      <ChevronUp size={16} className={`transition-transform ${cvOpen ? "" : "rotate-180"}`} />
+    </button>
   );
 
   return (
     <motion.nav
+      ref={nav}
       aria-label="Main"
       initial={{ y: 120 }}
       animate={{ y: 0 }}
@@ -50,6 +67,37 @@ export default function Dock() {
       className="pointer-events-none fixed inset-x-0 bottom-5 z-40 flex flex-col items-center gap-3 px-4"
     >
       <AnimatePresence>
+        {cvOpen && (
+          <motion.div
+            id="cv-menu"
+            initial={{ opacity: 0, y: 40, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 30, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 260, damping: 24 }}
+            className="pointer-events-auto w-full max-w-sm origin-bottom rounded-[2rem] bg-bark p-3 text-white"
+          >
+            <p className="px-3 pt-2 pb-1 text-sm text-white/70">Pick the CV that fits your role</p>
+            <ul>
+              {cvs.map((c) => (
+                <li key={c.href}>
+                  <a
+                    href={c.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setCvOpen(false)}
+                    className="flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors hover:bg-white/10"
+                  >
+                    <FileText size={18} className="shrink-0 text-leaf" />
+                    <span>
+                      <span className="block font-semibold">{c.label}</span>
+                      <span className="block text-sm text-white/70">{c.role}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
         {open && (
           <motion.ul
             id="mobile-menu"
@@ -103,7 +151,10 @@ export default function Dock() {
           type="button"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          onClick={() => setOpen(!open)}
+          onClick={() => {
+            setOpen(!open);
+            setCvOpen(false);
+          }}
           className="flex h-11 cursor-pointer items-center gap-2 px-4 font-medium lg:hidden"
         >
           {open ? <X size={18} /> : <Menu size={18} />}
