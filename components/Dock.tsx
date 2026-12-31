@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { ChevronUp, FileText, Menu, X } from "lucide-react";
+import { ChevronUp, Download, FileText, Menu, X } from "lucide-react";
 import { cvs, sections } from "@/data/portfolio-data";
 import { Glasses } from "./glasses";
 
@@ -76,22 +76,31 @@ export default function Dock() {
             transition={{ type: "spring", stiffness: 260, damping: 24 }}
             className="pointer-events-auto w-full max-w-sm origin-bottom rounded-[2rem] bg-bark p-3 text-white"
           >
-            <p className="px-3 pt-2 pb-1 text-sm text-white/70">Pick the CV that fits your role</p>
+            <p className="px-3 pt-2 pb-1 text-sm text-white/70">Pick the CV that fits your role. Tap to view, or download it.</p>
             <ul>
               {cvs.map((c) => (
-                <li key={c.href}>
+                <li key={c.href} className="flex items-center gap-1">
                   <a
                     href={c.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setCvOpen(false)}
-                    className="flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors hover:bg-white/10"
+                    className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors hover:bg-white/10"
                   >
                     <FileText size={18} className="shrink-0 text-leaf" />
                     <span>
                       <span className="block font-semibold">{c.label}</span>
                       <span className="block text-sm text-white/70">{c.role}</span>
                     </span>
+                  </a>
+                  <a
+                    href={c.href}
+                    download
+                    aria-label={`Download ${c.label} CV`}
+                    title="Download PDF"
+                    className="grid size-11 shrink-0 place-items-center rounded-full text-leaf transition-colors hover:bg-leaf hover:text-bark"
+                  >
+                    <Download size={19} />
                   </a>
                 </li>
               ))}
