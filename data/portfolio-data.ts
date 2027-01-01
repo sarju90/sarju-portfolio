@@ -53,6 +53,7 @@ export const skills: Skill[] = [
   { name: "React Native", category: "Mobile" },
   { name: "iOS", category: "Mobile" },
   { name: "Android", category: "Mobile" },
+  { name: "Offline-First Apps", category: "Mobile" },
   { name: "Python", category: "Backend" },
   { name: "Django", category: "Backend" },
   { name: "FastAPI", category: "Backend" },
@@ -69,6 +70,9 @@ export const skills: Skill[] = [
   { name: "AI Monitoring", category: "Quality and Delivery" },
   { name: "Docker", category: "Quality and Delivery" },
   { name: "Git", category: "Quality and Delivery" },
+  { name: "Payload Encryption", category: "Quality and Delivery" },
+  { name: "OAuth and PKCE", category: "Quality and Delivery" },
+  { name: "Security Audits", category: "Quality and Delivery" },
 ];
 
 // Client work is described by what it does. Never name the client, here or in comments.
@@ -177,7 +181,7 @@ export const projects: Project[] = [
     ],
     numbers: [
       { value: "15+", label: "modules, from work orders to inventory" },
-      { value: "2", label: "languages, English and Arabic" },
+      { value: "9", label: "API services behind it" },
       { value: "1", label: "system for every location" },
     ],
     isNDA: true
@@ -262,8 +266,8 @@ export const experiences: Experience[] = [
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "July 2025 – Present",
-    description: "I lead a team of 4 to 5 engineers building AI-powered products across web and mobile. I work directly with clients to understand the business need, shape the scope and explain trade-offs in plain language, then plan the work, review code and keep releases moving. I stay hands-on too, with React.js, Next.js, a native React Native app and the Python services behind AI agents.",
-    skills: ["Multi-Agent Systems", "LangGraph", "MCP", "RAG", "Vector Search", "Tool Calling", "Context Engineering", "LLM Evaluation", "AI Guardrails", "Human-in-the-Loop AI", "Voice AI", "Multimodal AI", "Agentic Coding", "Python", "Django", "FastAPI", "Next.js", "TypeScript", "React Native", "iOS", "Android", "WebSockets", "PostgreSQL", "Redis", "Jest", "Docker", "CI/CD", "AI Monitoring", "Team Leadership", "Mentoring", "Code Review", "Technical Planning", "Decision Making", "Product Thinking"],
+    description: "I lead a team of 4 to 5 engineers building an AI platform with 9 agents and 2,000+ actions, and I work directly with clients on scope and trade-offs. I built its AI safety layer, with 3 levels of access checks and human approval, and designed end-to-end payload encryption across 7 backend services and every app. I led the fixes from an OWASP mobile security audit, moved the mobile app from a WebView shell to fully native React Native with offline-first chat, and built a Slack workspace migration pipeline. So far I have shipped 340+ merged pull requests across 12 repositories.",
+    skills: ["Multi-Agent Systems", "LangGraph", "MCP", "RAG", "Vector Search", "Tool Calling", "Context Engineering", "LLM Evaluation", "AI Guardrails", "Human-in-the-Loop AI", "Voice AI", "Multimodal AI", "Agentic Coding", "Python", "Django", "FastAPI", "Next.js", "TypeScript", "React Native", "iOS", "Android", "Offline-First Apps", "WebSockets", "PostgreSQL", "Redis", "Payload Encryption", "OAuth and PKCE", "Security Audits", "Jest", "Docker", "CI/CD", "AI Monitoring", "Team Leadership", "Mentoring", "Code Review", "Technical Planning", "Decision Making", "Product Thinking"],
     type: "work"
   },
   {
@@ -271,7 +275,7 @@ export const experiences: Experience[] = [
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "July 2024 – June 2025",
-    description: "I worked directly with 2 clients, turning their requirements into agreed scope and release plans. I built 70+ reusable components in Storybook, used across 15+ modules of a work order platform, integrated 9 API services to power its forms, drag-and-drop board and real-time notifications, and delivered full English and Arabic (right-to-left) support with role-based permissions. I also built role-based dashboards and Cypress end-to-end tests for a resource planning platform.",
+    description: "I owned the frontend of 2 client products end to end, working directly with each client on scope, estimates and releases. I architected the frontend of a 15+ module work order platform, with a shared design system, right-to-left layouts and role-based access, and integrated the 9 API services behind its forms, drag-and-drop board and real-time notifications. I also introduced Cypress end-to-end testing and built role-based dashboards for a resource planning platform.",
     skills: ["React.js", "Next.js", "TypeScript", "Redux Toolkit", "TanStack Query", "MySQL", "Firebase", "Storybook", "Cypress", "Client Communication", "Requirements Gathering"],
     type: "work"
   },
