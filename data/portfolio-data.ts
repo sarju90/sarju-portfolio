@@ -176,7 +176,7 @@ export const projects: Project[] = [
       { icon: "bell", title: "Real-time alerts", text: "Push notifications through Firebase." },
       { icon: "map", title: "Tracked by location", text: "Assets, parts and people at every site." },
       { icon: "chart", title: "Clear analytics", text: "Team performance and inventory charts, built with ApexCharts." },
-      { icon: "globe", title: "Ready for two directions", text: "Localization with full right-to-left language support." },
+      { icon: "layout", title: "Drag-and-drop planning", text: "Work orders move across a planning board, backed by 9 API services." },
       { icon: "layers", title: "One shared state", text: "Kept predictable with the Context API." }
     ],
     numbers: [
@@ -275,7 +275,7 @@ export const experiences: Experience[] = [
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "July 2024 – June 2025",
-    description: "I owned the frontend of 2 client products end to end, working directly with each client on scope, estimates and releases. I architected the frontend of a 15+ module work order platform, with a shared design system, right-to-left layouts and role-based access, and integrated the 9 API services behind its forms, drag-and-drop board and real-time notifications. I also introduced Cypress end-to-end testing and built role-based dashboards for a resource planning platform.",
+    description: "I owned the frontend of 2 client products end to end, from architecture to estimates and releases, working directly with each client. I architected the frontend of a 15+ module multi-site work order platform, with a shared design system and role-based access, and integrated the 9 API services behind its work order flows, drag-and-drop planning board and real-time alerts. I also introduced Cypress end-to-end testing and built live, role-based budget and time dashboards for a resource planning platform.",
     skills: ["React.js", "Next.js", "TypeScript", "Redux Toolkit", "TanStack Query", "MySQL", "Firebase", "Storybook", "Cypress", "Client Communication", "Requirements Gathering"],
     type: "work"
   },
@@ -284,7 +284,7 @@ export const experiences: Experience[] = [
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "July 2023 – June 2024",
-    description: "I built one online store for 2 customer types, trade and retail, each with their own prices. I connected the third-party APIs that keep stock and prices up to date, and delivered custom Excel reports and order summaries.",
+    description: "I built a B2B and B2C storefront with role-based pricing, serving trade and retail customers from one codebase. I built scheduled sync jobs with third-party APIs so stock and prices stay current without manual work, and automated Excel reports and order summaries for the business team.",
     skills: ["React.js", "JavaScript", "Tailwind CSS", "Material UI", "Node.js", "Express.js", "MongoDB", "REST APIs"],
     type: "work"
   },
@@ -293,7 +293,7 @@ export const experiences: Experience[] = [
     company: "Zignuts Technolab",
     location: "Gandhinagar, Gujarat",
     duration: "Jan 2023 – June 2023",
-    description: "I built responsive React.js screens for live client projects, connected them to REST APIs, and earned a full-time role after 6 months.",
+    description: "I shipped responsive React.js screens and REST API integrations for live client projects, and was hired full-time after 6 months.",
     skills: ["React.js", "HTML5", "CSS3", "Git"],
     type: "work"
   },
